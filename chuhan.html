@@ -1,0 +1,1712 @@
+
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>寒雨楚箫·山河与楚菡</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;padding:10px 9px 64px;background:#06090d;color:#e8d8a8;
+  font-family:"Songti SC","Noto Serif SC","PingFang SC",serif;
+  background-image:
+    radial-gradient(circle at 15% 0%,#102733 0,transparent 42%),
+    radial-gradient(circle at 95% 18%,#2a2410 0,transparent 38%),
+    radial-gradient(circle at 50% 100%,#0d1f1a 0,transparent 45%);
+}
+.wrap{max-width:580px;margin:0 auto}
+.card{
+  border:1px solid #806431;border-radius:16px;padding:12px;margin-bottom:10px;
+  background:linear-gradient(180deg,rgba(15,23,31,.97),rgba(7,11,16,.97));
+  box-shadow:0 0 22px #c9a44a1a, inset 0 0 28px #00000055;
+  position:relative;overflow:hidden;
+}
+.card:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,#c9a44a0e 50%,transparent 65%);
+}
+h1{margin:0 0 4px;font-size:20px;letter-spacing:2px;color:#f3d98b}
+h2{margin:0 0 8px;font-size:15px;letter-spacing:1px;color:#f3d98b}
+p{margin:5px 0;font-size:13px;line-height:1.62}
+.small{font-size:12px;color:#93a4b1}
+.gold{color:#f3d98b}.cyan{color:#8ff0df}.red{color:#ff9c9c}.green{color:#b6f08f}.pink{color:#ff9cc2}
+.tag{display:inline-block;padding:2px 8px;border:1px solid #6f5a30;border-radius:99px;font-size:11px;color:#d9c58e;margin:2px 4px 2px 0}
+
+.dateBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid #3b4c4a;padding-bottom:8px;margin-bottom:8px}
+.seasonBadge{padding:3px 10px;border-radius:99px;font-size:12px;border:1px solid #8f6f35;background:#18242c;color:#8ff0df}
+.clockTxt{font-size:14px;color:#f3d98b;letter-spacing:1px}
+.seasonPoem{font-size:12px;color:#c7a0d8}
+
+.heroTop{display:flex;gap:10px;align-items:stretch}
+.heroArt{
+  width:156px;min-width:156px;height:232px;position:relative;border-radius:14px;overflow:hidden;
+  border:1px solid #375055;background:linear-gradient(180deg,#0b1720,#05080c);
+  box-shadow:0 0 20px #2dd4bf22 inset;
+}
+.heroArt svg{width:100%;height:100%;display:block}
+.rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rain i{position:absolute;top:-25%;width:1px;height:15px;background:linear-gradient(#8ff0df00,#8ff0dfaa);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(300px)}}
+.heroInfo{flex:1;min-width:0}
+.cape{transform-origin:115px 122px;animation:cape 3.2s ease-in-out infinite}
+@keyframes cape{50%{transform:skewX(-4deg) rotate(-1.5deg)}}
+.ribbon{transform-origin:140px 88px;animation:rib 2.4s ease-in-out infinite}
+@keyframes rib{50%{transform:rotate(8deg)}}
+.blade{filter:drop-shadow(0 0 5px #8ff0df);animation:blade 2.3s ease-in-out infinite}
+@keyframes blade{50%{filter:drop-shadow(0 0 11px #f3d98b)}}
+.dragon{animation:dragon 4s ease-in-out infinite}
+@keyframes dragon{50%{transform:translate(2px,-3px)}}
+
+.bar{height:9px;background:#17212b;border-radius:99px;overflow:hidden;border:1px solid #6f5a3055;margin:6px 0}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#f3d98b);transition:.35s}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}
+.chip{padding:7px 10px;border-radius:99px;border:1px solid #6f5a30;background:#111b24;color:#d9c58e;font-size:12px;cursor:pointer;font-family:inherit}
+.chip.active{background:#3a2f16;border-color:#f3d98b;color:#fff3c4;box-shadow:0 0 10px #c9a44a44}
+.chip:disabled{opacity:.4}
+
+button{font-family:inherit;cursor:pointer}
+.mainBtn{width:100%;padding:11px;border-radius:12px;border:1px solid #8f6f35;background:#14202a;color:#e8d8a8;font-size:14px;margin-top:8px}
+.mainBtn:disabled{opacity:.4;filter:grayscale(.5)}
+.actions{display:flex;gap:8px;margin-top:8px}
+.actions button{flex:1;padding:10px;border-radius:12px;border:1px solid #8f6f35;background:#14202a;color:#e8d8a8;font-size:13px}
+.actions button:disabled{opacity:.4}
+.smallBtn{padding:6px 9px;border-radius:9px;border:1px solid #6f5a30;background:#101922;color:#d9c58e;font-size:12px}
+
+.timer{font-size:40px;text-align:center;color:#f3d98b;margin:9px 0;letter-spacing:3px;text-shadow:0 0 16px #c9a44a44}
+.msg{color:#9fe8d8;min-height:20px;font-size:12px}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:10px}
+.tab{padding:9px 2px;border-radius:9px;border:1px solid #5f4d28;background:#0e161e;color:#bda977;font-size:11px}
+.tab.active{background:#2e2512;color:#f3d98b;border-color:#f3d98b}
+.page{display:none}.page.on{display:block}
+
+svg.world{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #24333d;background:radial-gradient(circle at 50% 40%,#101c26,#05080c)}
+.land{fill:#182b30;stroke:#2c4a4d;stroke-width:.4}
+.route{fill:none;stroke:#2dd4bf;stroke-width:.6;stroke-dasharray:1.6 1;opacity:.85}
+circle.node{cursor:pointer;fill:#283844;stroke:#506673;stroke-width:.35}
+circle.node.lit{fill:#f3d98b;stroke:#fff3c4}
+.knowBox{border-left:2px solid #2dd4bf;background:#0c1618;padding:8px 10px;border-radius:8px;margin-top:8px;font-size:12px;line-height:1.68}
+
+textarea,input[type=text],input[type=number],select{
+  width:100%;background:#0b1218;color:#dff3ec;border:1px solid #35464f;
+  border-radius:8px;padding:8px;font-size:13px;font-family:inherit;
+}
+textarea{height:82px;resize:vertical}
+.inputRow{display:flex;gap:6px;align-items:center;margin:6px 0}
+.inputRow input,.inputRow select{flex:1}
+.wordCn{color:#e8d8a8;font-size:14px;margin-top:4px}
+.wordUse{color:#93a4b1;font-size:12px;margin-top:4px}
+.wordEx{color:#93a4b1;font-size:12px;margin-top:4px}
+.wordReveal{color:#b6f08f;font-size:13px;margin-top:6px;line-height:1.6}
+.noteItem{border-left:2px solid #7c4d5a;background:#120d12;padding:7px 9px;border-radius:8px;margin:6px 0;font-size:12px;line-height:1.65;color:#ead8dc}
+.log{border-left:2px solid #8f6f35;padding:6px 8px;margin:6px 0;font-size:12px;color:#cdbf9d;background:#0d151c55}
+.reward{border:1px dashed #7c6230;border-radius:10px;padding:7px 9px;margin:6px 0;font-size:12px;color:#e2cf99;background:#121712}
+.loveCard{border:1px solid #7c4d5a;background:linear-gradient(180deg,#171016,#0b080d)}
+.letter{border-left:2px solid #d47a8e;background:#130c12;padding:9px 10px;border-radius:8px;margin:8px 0;font-size:12px;line-height:1.8;color:#f0d7dc}
+.lock{opacity:.55;filter:grayscale(.4)}
+.pokeArt{width:88px;height:88px;border-radius:12px;border:1px solid #38505a;background:radial-gradient(circle,#17313c,#070b10);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pokeArt svg{width:74px;height:74px}
+
+.planItem{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid #3b4c4a;border-radius:10px;margin:6px 0;background:#0d151b}
+.planItem.done{opacity:.55;text-decoration:line-through}
+.planCheck{width:24px;height:24px;border-radius:50%;border:1px solid #c9a44a;display:flex;align-items:center;justify-content:center;color:#c9a44a;font-size:14px;cursor:pointer;flex:0 0 24px}
+.planItem.done .planCheck{background:#c9a44a;color:#111}
+.planText{flex:1;font-size:13px}
+
+.rings{display:flex;gap:12px;align-items:center;margin:8px 0}
+.ringBox{position:relative;width:104px;height:104px;flex:0 0 104px}
+.ringBox svg{width:104px;height:104px;transform:rotate(-90deg)}
+.ringBg{fill:none;stroke:#1b2732;stroke-width:9}
+.ringR{fill:none;stroke:#ff375f;stroke-width:9;stroke-linecap:round;transition:.4s}
+.ringG{fill:none;stroke:#a3f900;stroke-width:7;stroke-linecap:round;transition:.4s}
+.ringB{fill:none;stroke:#00d4ff;stroke-width:5;stroke-linecap:round;transition:.4s}
+.fitStats{flex:1;min-width:0}
+.fitLine{font-size:12px;color:#cdbf9d;margin:2px 0}
+.fitLine b{color:#f3d98b}
+
+.poemCard{border:1px solid #5a4a7c;background:linear-gradient(180deg,#12101c,#090810);border-radius:12px;padding:12px;margin-top:8px}
+.poemLine{font-size:16px;line-height:1.9;color:#f3e3b5;letter-spacing:.5px}
+.poemMeta{font-size:12px;color:#c7a0d8;margin-top:6px}
+.poemNote{font-size:12px;color:#9fb0bd;margin-top:6px;line-height:1.7}
+
+.codexGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.codexCard{border:1px solid #3b4c4a;border-radius:10px;overflow:hidden;background:#0b1218;cursor:pointer}
+.codexCard .thumb{height:92px;overflow:hidden;position:relative}
+.codexCard .thumb svg{width:100%;height:100%;display:block}
+.codexCard.locked .thumb{filter:grayscale(.85) brightness(.45)}
+.codexName{padding:5px 7px;font-size:12px;color:#e8d8a8}
+.codexCard .lockedTag{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e8d8a8;font-size:12px;background:#00000055}
+.sceneBig{height:190px;border-radius:12px;overflow:hidden;border:1px solid #2c4a4d;position:relative;background:#0b1117}
+.sceneBig svg{width:100%;height:100%;display:block}
+.sceneBig .lockMask{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#00000099;color:#e8d8a8;font-size:14px;letter-spacing:2px}
+
+.photoGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.photoItem{border:1px solid #3b4c4a;border-radius:8px;overflow:hidden;background:#0b1218;position:relative}
+.photoItem img{width:100%;height:92px;object-fit:cover;display:block}
+.photoCap{padding:4px 6px;font-size:11px;color:#bda977}
+.photoDel{position:absolute;right:4px;top:4px;background:#2a1414cc;color:#ffb4b4;border:1px solid #7a3a3a;border-radius:6px;font-size:10px;padding:2px 5px}
+
+.coinBalance{font-size:36px;color:#f3d98b;text-align:center;letter-spacing:2px;margin:6px 0;text-shadow:0 0 18px #c9a44a44}
+.coinBox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.coinStat{border:1px solid #4a5c6a;border-radius:10px;padding:8px;background:#0b141c;text-align:center}
+.coinStat b{display:block;color:#8ff0df;font-size:16px}
+.coinLedger{font-size:12px;color:#cdbf9d;line-height:1.7}
+
+.modalBg{position:fixed;inset:0;background:#000000cc;display:none;align-items:center;justify-content:center;padding:18px;z-index:99}
+.modalBg.on{display:flex}
+.modal{width:100%;max-width:420px;border:1px solid #8f6f35;border-radius:16px;padding:14px;background:#0e161e;box-shadow:0 0 30px #000}
+.mistakeItem{border:1px solid #3b4c4a;border-radius:10px;padding:8px;margin:6px 0;background:#0d151b;font-size:12px;line-height:1.65}
+.dueBadge{background:#7a2a2a;color:#ffb4b4;padding:1px 6px;border-radius:99px;font-size:11px;margin-left:4px}
+.okBadge{background:#1f4a2a;color:#b6f08f;padding:1px 6px;border-radius:99px;font-size:11px;margin-left:4px}
+
+/* 日历 */
+.calHead{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+.calTitle{font-size:15px;color:#f3d98b}
+.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calWeek{font-size:10px;color:#93a4b1;text-align:center;padding:2px 0}
+.calCell{min-height:44px;border:1px solid #26343f;border-radius:8px;padding:3px;font-size:11px;background:#0b1218;cursor:pointer;position:relative;color:#cdbf9d}
+.calCell.empty{background:transparent;border:none;cursor:default}
+.calCell.today{border-color:#f3d98b;color:#f3d98b}
+.calCell.sel{background:#1d2b38;border-color:#2dd4bf}
+.calDay{font-size:11px}
+.calDots{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
+.dot{width:5px;height:5px;border-radius:50%;display:inline-block}
+.dot.v{background:#2dd4bf}.dot.m{background:#ff9cc2}.dot.f{background:#a3f900}.dot.e{background:#ff6b6b}.dot.p{background:#f3d98b}
+.calDetail{border-left:2px solid #8f6f35;background:#0d151c;padding:8px 10px;border-radius:8px;margin-top:8px;font-size:12px;line-height:1.7;color:#cdbf9d}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" style="padding:11px 12px">
+    <h1>寒雨楚箫 · 山河与楚菡</h1>
+    <p class="small">青影行客｜唐刀·青影｜忍蛙·裂空座｜日历·周复盘·照片图鉴</p>
+  </div>
+
+  <div class="card">
+    <div class="dateBar">
+      <span class="clockTxt" id="dateMain"></span>
+      <span class="seasonBadge" id="seasonBadge"></span>
+      <span class="seasonPoem" id="seasonPoem"></span>
+    </div>
+    <div class="heroTop">
+      <div class="heroArt">
+        <div class="rain" id="rain"></div>
+        <svg viewBox="0 0 240 320">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102a36"/><stop offset="1" stop-color="#05080c"/></linearGradient>
+            <linearGradient id="robe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#163c45"/><stop offset="1" stop-color="#0b1b22"/></linearGradient>
+            <linearGradient id="bladeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eafff8"/><stop offset="1" stop-color="#62d8c4"/></linearGradient>
+          </defs>
+          <rect width="240" height="320" fill="url(#sky)"/>
+          <circle cx="185" cy="58" r="24" fill="#f3d98b" opacity=".13"/>
+          <g class="dragon" opacity=".85">
+            <path d="M25 80 Q55 48 92 72 Q74 80 64 98 Q48 92 34 104 Q30 90 25 80Z" fill="#1e5a48" stroke="#7df0b0" stroke-width="1.2"/>
+            <path d="M92 72 Q110 58 128 70" fill="none" stroke="#f3d98b" stroke-width="1.4"/>
+            <circle cx="48" cy="80" r="1.6" fill="#f3d98b"/>
+          </g>
+          <path d="M0 250 Q40 220 80 238 T160 226 T240 244 L240 320 L0 320Z" fill="#081017"/>
+          <path d="M94 128 Q64 186 48 268 Q84 250 116 266 Q150 246 190 274 Q172 186 148 124Z" fill="url(#robe)" stroke="#2dd4bf" stroke-width="1.2"/>
+          <path d="M104 216 L98 292 L112 292 L118 222Z" fill="#111b22" stroke="#6f5a30" stroke-width="1"/>
+          <path d="M126 222 L134 292 L148 292 L140 214Z" fill="#111b22" stroke="#6f5a30" stroke-width="1"/>
+          <path d="M90 292 L116 292 L114 302 L86 302Z" fill="#1a232b" stroke="#c9a44a" stroke-width="1"/>
+          <path d="M132 292 L154 292 L158 302 L130 302Z" fill="#1a232b" stroke="#c9a44a" stroke-width="1"/>
+          <path d="M96 128 L150 124 L158 212 L88 214Z" fill="#18262f" stroke="#8f6f35" stroke-width="1.1"/>
+          <path d="M104 128 L122 150 L140 126 L132 120 L112 122Z" fill="#0d151b" stroke="#c9a44a" stroke-width="1"/>
+          <rect x="90" y="186" width="66" height="9" fill="#c9a44a"/>
+          <rect x="116" y="184" width="14" height="13" rx="2" fill="#8f6f35" stroke="#f3d98b" stroke-width="1"/>
+          <path d="M148 132 Q172 152 178 182 L166 190 Q156 164 140 148Z" fill="#1a2b33" stroke="#6f5a30" stroke-width="1"/>
+          <g class="blade">
+            <path d="M164 184 L226 252 L220 258 L158 190Z" fill="url(#bladeG)" stroke="#8ff0df" stroke-width="1.2"/>
+            <rect x="154" y="180" width="14" height="5" rx="1" transform="rotate(45 161 182)" fill="#c9a44a"/>
+            <path d="M158 190 L142 206" stroke="#c9a44a" stroke-width="2.4"/>
+          </g>
+          <path d="M92 192 L58 228" stroke="#2b2418" stroke-width="5" stroke-linecap="round"/>
+          <path d="M108 104 Q122 92 138 104 L140 126 Q124 142 108 128Z" fill="#d8b79e"/>
+          <path d="M108 104 Q122 92 138 104 L136 112 Q122 104 110 112Z" fill="#171b1e"/>
+          <path d="M114 116 L122 118 M130 118 L138 116" stroke="#10151a" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="119" cy="119" r="1.4" fill="#2dd4bf"/><circle cx="134" cy="119" r="1.4" fill="#2dd4bf"/>
+          <path d="M78 104 Q122 56 168 104 Q122 92 78 104Z" fill="#1b2a2a" stroke="#f3d98b" stroke-width="1.5"/>
+          <path d="M86 102 Q122 68 160 102" fill="none" stroke="#2dd4bf" stroke-width="1"/>
+          <path class="ribbon" d="M140 92 Q170 100 196 88" fill="none" stroke="#8ff0df" stroke-width="2" stroke-linecap="round"/>
+          <text id="heroSeason" x="12" y="310" font-size="11" fill="#8ff0df">冬雨</text>
+        </svg>
+      </div>
+      <div class="heroInfo">
+        <p class="gold" style="font-size:15px">寒雨楚箫</p>
+        <p class="small">称号：<span id="title" class="gold"></span>｜今日有效修行：<span id="validCountHero" class="cyan">0次</span></p>
+        <div class="bar"><div class="fill" id="fill"></div></div>
+        <p class="small">刀意 <span id="exp" class="gold">0</span>｜资质 <span id="talent" class="cyan">0</span>｜心境 <span id="mind" class="green">50</span></p>
+        <p class="small">气运 <span id="luck" class="gold">10</span>｜忍蛙羁绊 <span id="bond" class="cyan">0</span>｜楚菡缘 <span id="love" class="pink">0</span>｜体魄 <span id="body" class="green">0</span></p>
+        <p class="small">现实余额 <span id="heroCoins" class="gold">0</span> 元</p>
+        <div><span class="tag">ESFP</span><span class="tag">物化地</span><span class="tag">172/145</span><span class="tag">唐刀青影</span></div>
+        <p class="small" id="heroReminder" style="cursor:pointer" onclick="switchTab('review')">今日待复加载中…</p>
+        <p class="msg" id="compMsg">寒雨落，楚箫起。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="trip">修行</button>
+    <button class="tab" data-tab="plan">计划</button>
+    <button class="tab" data-tab="fit">健体</button>
+    <button class="tab" data-tab="map">山河</button>
+    <button class="tab" data-tab="codex">图鉴</button>
+    <button class="tab" data-tab="bond">羁绊</button>
+    <button class="tab" data-tab="book">文墨</button>
+    <button class="tab" data-tab="coin">钱囊</button>
+    <button class="tab" data-tab="review">日历</button>
+  </div>
+
+  <!-- 修行 -->
+  <div class="page on" id="page-trip">
+    <div class="card">
+      <h2>今日行旅 · 真实时辰</h2>
+      <p class="small">15/25/45分钟到点，且填写本次实际完成≥10字才结算；1分试刀无收益；中途弃刀零收益。每天前3次全额，第4次起收益减半。</p>
+      <div id="blades" class="chips"></div>
+      <div id="times" class="chips"></div>
+      <div class="timer" id="timer">25:00</div>
+      <div class="actions">
+        <button id="start">启程</button>
+        <button id="cancel" disabled>中途弃刀（零收益）</button>
+      </div>
+      <p class="msg" id="msg">寒雨未落，刀在鞘中。</p>
+      <p class="small">今日有效修行：<span id="validCount" class="cyan">0</span> 次</p>
+    </div>
+    <div class="card">
+      <h2>奇遇录</h2>
+      <div id="eventBox" class="knowBox">尚未遇到奇遇。只有真实到点并确认完成才触发。</div>
+    </div>
+  </div>
+
+  <!-- 计划 -->
+  <div class="page" id="page-plan">
+    <div class="card">
+      <h2>每日计划 · 先立旗后兑现</h2>
+      <p class="small">点参考加入；勾选只是标记，必须当天完成一次有效修行后才能兑现，每天一次，不加钱。</p>
+      <div class="chips" id="planTemplates"></div>
+      <div class="inputRow">
+        <input type="text" id="planInput" placeholder="自定义：导数错题3道 / 地理气候图1张 / 俯卧撑3组">
+        <button class="smallBtn" id="addPlan">立旗</button>
+      </div>
+      <div id="plans"></div>
+      <button class="mainBtn" id="settlePlans">兑现今日计划</button>
+      <p class="small" id="planStatus"></p>
+    </div>
+
+    <div class="card">
+      <h2>寒雨手札 · 至少30字</h2>
+      <p class="small">每天第一篇有效，小幅影响资质/心境/气运/羁绊/楚菡缘；后续只记录。不加钱。</p>
+      <div id="moods" class="chips"></div>
+      <textarea id="noteText" placeholder="例：今天数学导数还是卡住，心情有点烦；但物理订正完了，和兄弟聊了篮球，想起肖楚菡还是有点难受……（至少30字）"></textarea>
+      <p class="small">字数：<span id="noteCount">0</span>/30</p>
+      <button class="mainBtn" id="saveNote">落笔成札</button>
+      <p class="msg" id="noteMsg">写下真实一点，它会回馈你。</p>
+    </div>
+
+    <div class="card">
+      <h2>手札卷</h2>
+      <div id="notes"><p class="small">还没有手札。</p></div>
+    </div>
+  </div>
+
+  <!-- 健体 -->
+  <div class="page" id="page-fit">
+    <div class="card">
+      <h2>健体 · 仿苹果健身三环</h2>
+      <div class="rings">
+        <div class="ringBox">
+          <svg viewBox="0 0 104 104">
+            <circle class="ringBg" cx="52" cy="52" r="42"/>
+            <circle class="ringR" id="ringR" cx="52" cy="52" r="42"/>
+            <circle class="ringBg" cx="52" cy="52" r="33"/>
+            <circle class="ringG" id="ringG" cx="52" cy="52" r="33"/>
+            <circle class="ringBg" cx="52" cy="52" r="25"/>
+            <circle class="ringB" id="ringB" cx="52" cy="52" r="25"/>
+          </svg>
+        </div>
+        <div class="fitStats">
+          <div class="fitLine">红·活动：<b id="fitKcal">0</b> / <span id="goalKcal">400</span> 千卡</div>
+          <div class="fitLine">绿·锻炼：<b id="fitMin">0</b> / <span id="goalMin">30</span> 分钟</div>
+          <div class="fitLine">蓝·站立/打卡：<b id="fitStand">0</b> / <span id="goalStand">6</span></div>
+          <div class="fitLine">体魄：<b id="fitBody">0</b>｜今日闭合：<span id="ringClosed">否</span></div>
+        </div>
+      </div>
+      <p class="small">每天刷新。每天最多记3项，同项目当天只记一次；最少5分钟。</p>
+
+      <div class="inputRow">
+        <select id="fitProject">
+          <option value="篮球">篮球</option>
+          <option value="跑步">跑步</option>
+          <option value="力量">力量/俯卧撑</option>
+          <option value="拉伸">拉伸/散步</option>
+          <option value="其他">其他</option>
+        </select>
+        <input type="number" id="fitMinutes" placeholder="分钟(5-180)">
+        <button class="smallBtn" id="recordFit">记入</button>
+      </div>
+      <p class="small" id="fitDoneTxt">今日已记：无</p>
+      <p class="msg" id="fitMsg"></p>
+
+      <div class="actions">
+        <button id="openFitness">打开苹果健身</button>
+        <button id="openShortcuts">打开快捷指令</button>
+      </div>
+      <p class="small">本地不能直接读 HealthKit；可把苹果健身摘要粘下面，每天只导入一次。</p>
+      <textarea id="fitImport" style="height:60px" placeholder="粘贴示例：锻炼 35 分钟，活动能量 260 千卡，站立 8 小时"></textarea>
+      <button class="mainBtn" id="parseFit">解析并计入三环（每日一次）</button>
+    </div>
+
+    <div class="card">
+      <h2>身板数据 · 172 / 145斤</h2>
+      <div class="inputRow">
+        <span class="small" style="width:50px">身高cm</span>
+        <input type="number" id="heightInput" value="172">
+        <span class="small" style="width:50px">体重斤</span>
+        <input type="number" id="weightInput" value="145">
+        <button class="smallBtn" id="saveBody">更新</button>
+      </div>
+      <div class="knowBox" id="bodyInfo"></div>
+      <p class="small">建议：塑形减脂+篮球体能，蛋白质 110~130g/天，水 2.2~2.5L/天；力量+有氧结合。</p>
+    </div>
+
+    <div class="card">
+      <h2>训练录</h2>
+      <div id="fitLogs"><p class="small">暂无训练记录。</p></div>
+    </div>
+  </div>
+
+  <!-- 山河 -->
+  <div class="page" id="page-map">
+    <div class="card">
+      <h2>寒雨山河志 · 世界行旅</h2>
+      <p class="small">点节点进入图鉴详情。有效修行或手札可能点亮山河。</p>
+      <svg class="world" viewBox="0 0 200 100">
+        <path class="land" d="M25 22 Q42 14 58 20 Q62 28 52 36 Q40 40 30 34 Q20 30 25 22Z"/>
+        <path class="land" d="M28 44 Q40 42 44 52 Q42 66 34 72 Q26 66 24 54Z"/>
+        <path class="land" d="M78 18 Q108 12 132 22 Q146 32 138 48 Q120 58 98 52 Q82 44 76 32Z"/>
+        <path class="land" d="M82 52 Q98 50 106 62 Q104 78 94 84 Q84 74 80 62Z"/>
+        <path class="land" d="M142 64 Q160 60 170 70 Q168 82 152 84 Q140 78 142 64Z"/>
+        <path class="land" d="M150 26 Q170 22 184 34 Q182 46 164 48 Q150 42 150 26Z"/>
+        <polyline id="route" class="route" points=""/>
+        <g id="nodes"></g>
+      </svg>
+      <div class="knowBox" id="placeInfo">已行至：<span id="litNum">0</span>/<span id="allNum">0</span>。</div>
+      <button class="mainBtn" onclick="switchTab('codex')">打开图鉴收集</button>
+    </div>
+  </div>
+
+  <!-- 图鉴 -->
+  <div class="page" id="page-codex">
+    <div class="card">
+      <h2>山河图鉴 · 收集景点图</h2>
+      <p class="small">已收集：<span id="codexCount" class="cyan">0</span>/<span id="codexTotal">0</span>。</p>
+      <div id="codexGrid" class="codexGrid"></div>
+    </div>
+    <div class="card">
+      <h2 id="codexTitle">地点详情</h2>
+      <div id="codexDetail"><p class="small">点上面的图鉴卡片，或去山河地图点节点。</p></div>
+    </div>
+    <div class="card">
+      <h2>我的实景相册</h2>
+      <p class="small">你添加的照片会压缩后存在本地。最多20张，建议定期“生成存档”备份。</p>
+      <div id="allPhotos" class="photoGrid"></div>
+    </div>
+  </div>
+
+  <!-- 羁绊 -->
+  <div class="page" id="page-bond">
+    <div class="card">
+      <h2>呱泡蛙 → 甲贺忍蛙</h2>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="pokeArt" id="pokeArt"></div>
+        <div style="flex:1">
+          <p class="gold" id="pokeName">呱泡蛙</p>
+          <p class="small" id="pokeStage">羁绊 0 / 50</p>
+          <div class="bar"><div class="fill" id="pokeFill"></div></div>
+          <p class="small" id="pokeInfo"></p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>裂空座 · Mega</h2>
+      <div class="bar"><div class="fill" id="rayFill"></div></div>
+      <p class="small" id="rayText">未觉醒（羁绊300）</p>
+    </div>
+    <div class="card loveCard">
+      <h2>肖楚菡 · 草字头的菡</h2>
+      <p class="small">菡萏，是荷花。解锁看真实刀意；读卷不加刀意，只推进剧情。</p>
+      <div id="loveList"></div>
+      <div class="knowBox" id="loveMsg">先磨刀。喜欢不是纠缠，是把自己练成能扛事的人。</div>
+    </div>
+  </div>
+
+  <!-- 文墨 -->
+  <div class="page" id="page-book">
+    <div class="card">
+      <h2>诗剑录 · 李白与苏轼</h2>
+      <p class="small">每天选一句“今日佩诗”，当天完成一次有效修行后才能兑现 +1资质（不加钱）。</p>
+      <div class="chips" id="poemCats"></div>
+      <div class="poemCard">
+        <div class="poemLine" id="poemLine"></div>
+        <div class="poemMeta" id="poemMeta"></div>
+        <div class="poemNote" id="poemNote"></div>
+      </div>
+      <div class="actions">
+        <button id="prevPoem">上一首</button>
+        <button id="randPoem">随机</button>
+        <button id="nextPoem">下一首</button>
+      </div>
+      <button class="mainBtn" id="setDailyPoem">设为今日佩诗</button>
+      <button class="mainBtn" id="settlePoem">兑现今日佩诗</button>
+      <p class="small" id="dailyPoemTxt">今日佩诗：未选</p>
+      <p class="msg" id="poemMsg"></p>
+    </div>
+
+    <div class="card">
+      <h2>高考英语 · 先背再拼写</h2>
+      <p class="small">先看英文、中文、搭配、例句；点“背完了，开始拼写”后，再凭记忆输入英文。每天最多5个新词有奖励，拼错进错词本。</p>
+
+      <div id="wordLearn">
+        <div class="wordEn" id="wEn" style="font-size:20px;color:#d8f3b0;letter-spacing:1px"></div>
+        <div class="wordCn" id="wCn"></div>
+        <div class="wordUse" id="wUse"></div>
+        <div class="wordEx" id="wEx"></div>
+        <button class="mainBtn" id="startSpell">背完了，开始拼写</button>
+      </div>
+
+      <div id="wordQuiz" style="display:none">
+        <div class="wordCn" id="qCn"></div>
+        <div class="wordUse" id="qUse"></div>
+        <div class="inputRow">
+          <input type="text" id="wordInput" placeholder="输入英文拼写" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="smallBtn" id="verifyWord">验证</button>
+        </div>
+        <div class="wordReveal" id="wordReveal"></div>
+        <button class="mainBtn" id="backLearn">再看一眼</button>
+      </div>
+
+      <div class="actions">
+        <button id="prevWord">上一条</button>
+        <button id="nextWord">下一条</button>
+        <button id="reviewWrong">复习错词</button>
+      </div>
+      <p class="msg" id="wordMsg"></p>
+      <p class="small">已掌握：<span id="masteredNum" class="cyan">0</span>｜今日已得词：<span id="wordDaily">0</span>/5｜错词：<span id="wrongNum" class="red">0</span></p>
+    </div>
+
+    <div class="card">
+      <h2>数学 · 二级三级结论</h2>
+      <div class="chips" id="mathCats"></div>
+      <div class="knowBox" id="mathTip"></div>
+      <button class="mainBtn" id="nextMath">换一条结论</button>
+    </div>
+
+    <div class="card">
+      <h2>错题本 · 次日复习</h2>
+      <div class="inputRow">
+        <select id="mistakeSub">
+          <option>数学</option><option>物理</option><option>化学</option><option>地理</option><option>英语</option><option>语文</option>
+        </select>
+        <input type="text" id="mistakeCause" placeholder="卡住点/错因">
+      </div>
+      <textarea id="mistakeText" placeholder="题目简述或关键步骤，不用抄全文"></textarea>
+      <button class="mainBtn" id="addMistake">入错题本（默认明天复习）</button>
+      <p class="small">每天通过“已破”最多拿3道奖励，防乱记刷分。</p>
+      <div id="mistakeList"></div>
+    </div>
+  </div>
+
+  <!-- 钱囊 -->
+  <div class="page" id="page-coin">
+    <div class="card">
+      <h2>现实钱囊 · 不随学习自动涨</h2>
+      <p class="small">只按现实手动记：每周饭钱150，多出来归你；每月100零花。学习、修行、健身、英语都不会自动加钱。</p>
+      <div class="coinBalance" id="coinBalance">0 元</div>
+      <div class="bar"><div class="fill" id="coinFill"></div></div>
+      <p class="small" id="coinGoalTxt">攒钱目标：0 元</p>
+
+      <div class="coinBox">
+        <div class="coinStat"><span class="small">本周饭钱池</span><b id="weekPool">150</b></div>
+        <div class="coinStat"><span class="small">本周已花</span><b id="weekSpentTxt">0</b></div>
+        <div class="coinStat"><span class="small">本月零花池</span><b id="monthPool">100</b></div>
+        <div class="coinStat"><span class="small">本月零花已入账</span><b id="monthInTxt">否</b></div>
+      </div>
+
+      <div class="inputRow">
+        <span class="small" style="width:66px">当前余额</span>
+        <input type="number" id="coinInput">
+        <button class="smallBtn" id="saveCoin">按现实更新</button>
+      </div>
+      <div class="inputRow">
+        <span class="small" style="width:66px">攒钱目标</span>
+        <input type="number" id="coinGoalInput">
+        <button class="smallBtn" id="saveGoal">保存目标</button>
+      </div>
+      <div class="inputRow">
+        <span class="small" style="width:66px">周饭钱</span>
+        <input type="number" id="weekInput">
+        <span class="small" style="width:66px">月零花</span>
+        <input type="number" id="monthInput">
+        <button class="smallBtn" id="saveAllow">保存</button>
+      </div>
+
+      <div class="actions">
+        <button id="weekSpendBtn">记本周饭钱支出</button>
+        <button id="weekSettleBtn">周结算：剩余转入余额</button>
+      </div>
+      <div class="actions">
+        <button id="monthInBtn">本月100零花入账</button>
+        <button id="monthResetBtn">新月重置标记</button>
+      </div>
+      <p class="msg" id="coinMsg"></p>
+
+      <p class="small">其他现实收支：</p>
+      <div class="inputRow">
+        <select id="ledgerType">
+          <option value="income">收入</option>
+          <option value="expense">支出</option>
+        </select>
+        <input type="number" id="ledgerAmount" placeholder="金额">
+        <input type="text" id="ledgerNote" placeholder="备注">
+        <button class="smallBtn" id="addLedger">记一笔</button>
+      </div>
+      <div id="coinLedger" class="coinLedger"></div>
+    </div>
+
+    <div class="card">
+      <h2>行囊奇珍</h2>
+      <div id="rewards"></div>
+    </div>
+    <div class="card">
+      <h2>行旅卷</h2>
+      <div id="logs"></div>
+    </div>
+    <div class="card">
+      <h2>存档</h2>
+      <p class="small">换版本前先复制存档到备忘录；新版打开后粘贴导入。加了照片后存档会变长。</p>
+      <textarea id="saveBox" style="height:64px"></textarea>
+      <div class="actions">
+        <button id="exportBtn">生成存档</button>
+        <button id="importBtn">导入存档</button>
+      </div>
+      <button class="mainBtn" id="resetBtn" style="border-color:#7a3a3a;color:#e6a0a0;background:#241414">重置全部</button>
+    </div>
+  </div>
+
+  <!-- 日历/复盘 -->
+  <div class="page" id="page-review">
+    <div class="card">
+      <h2>今日提醒</h2>
+      <div id="reviewReminders" class="knowBox">加载中…</div>
+      <div class="actions">
+        <button onclick="switchTab('book')">去文墨/错题本</button>
+        <button onclick="switchTab('plan')">去计划/手札</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>行旅日历</h2>
+      <div class="calHead">
+        <button class="smallBtn" onclick="prevMonth()">上月</button>
+        <span class="calTitle" id="calTitle"></span>
+        <button class="smallBtn" onclick="nextMonth()">下月</button>
+      </div>
+      <div class="calGrid" id="calGrid"></div>
+      <button class="smallBtn" style="margin-top:6px" onclick="goToday()">回到今天</button>
+      <div class="calDetail" id="calDetail">点某一天看当天记录。</div>
+      <p class="small">点：青=有效修行｜粉=手札｜绿=健身｜红=错题｜金=计划兑现</p>
+    </div>
+
+    <div class="card">
+      <h2>手札周复盘 · 近7天</h2>
+      <button class="mainBtn" id="genWeekly">生成近7天自动复盘</button>
+      <div class="knowBox" id="weeklyAuto">还没生成。点上面按钮汇总近7天。</div>
+      <textarea id="weeklyInput" placeholder="手动写一段周复盘：这周哪科最卡？哪几天状态差？下周只改哪一件事？"></textarea>
+      <button class="mainBtn" id="saveWeekly">保存手动周复盘</button>
+      <div id="weeklyList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modalBg" id="settleModal">
+  <div class="modal">
+    <h2>收刀确认 · 写下本次实际完成</h2>
+    <p class="small" id="settleInfo"></p>
+    <textarea id="settleText" placeholder="至少10字：例：数学导数3道，订正2道，卡在切线放缩。"></textarea>
+    <p class="small" id="settleErr"></p>
+    <div class="actions">
+      <button id="settleOk">确认收刀结算</button>
+      <button id="settleCancel">不写，放弃本次</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const K='hanyu_chuhan_v9';
+const DEF={
+  exp:0,talent:0,mind:50,luck:10,bond:0,love:0,body:0,
+  coins:0,coinGoal:0,coinLedger:[],weekAllow:150,monthAllow:100,
+  weekSpent:0,weekKey:'',monthKey:'',monthIn:false,
+  lit:[],logs:[],rewards:[],mastered:[],wrongWords:[],notes:[],loveUnlocked:[],lastNote:'',
+  height:172,weightJin:145,
+  fitDate:'',fitKcal:0,fitMin:0,fitStand:0,fitLogs:[],fitClosed:false,fitDoneToday:[],fitImportDate:'',
+  fitGoalKcal:400,fitGoalMin:30,fitGoalStand:6,
+  planDate:'',plans:[],planSettled:false,
+  validDate:'',validCount:0,
+  poemDate:'',dailyPoem:-1,poemSettled:false,
+  wordDate:'',wordDailyCount:0,
+  mistakes:[],history:{},photos:[],weeklyReviews:[],
+  mistakeBreakDate:'',mistakeBreakCount:0
+};
+let S=Object.assign({},DEF);
+try{
+  const raw=localStorage.getItem(K)||localStorage.getItem('hanyu_chuhan_v8')||localStorage.getItem('hanyu_chuhan_v7');
+  if(raw){const t=JSON.parse(raw);if(t&&typeof t==='object')S=Object.assign(S,t);}
+}catch(e){}
+if(!Array.isArray(S.mistakes))S.mistakes=[];
+if(!Array.isArray(S.photos))S.photos=[];
+if(!Array.isArray(S.weeklyReviews))S.weeklyReviews=[];
+if(!S.history||typeof S.history!=='object')S.history={};
+if(typeof S.mistakeBreakCount!=='number')S.mistakeBreakCount=0;
+if(typeof S.mistakeBreakDate!=='string')S.mistakeBreakDate='';
+
+function save(){
+  try{localStorage.setItem(K,JSON.stringify(S));return true;}
+  catch(e){alert('保存失败：本地容量可能满了。请先到“钱囊-存档”生成备份，并删几张实景照片。');return false;}
+}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function addDays(dateStr,days){
+  const [y,m,d]=dateStr.split('-').map(Number);
+  const dt=new Date(y,m-1,d);dt.setDate(dt.getDate()+days);
+  return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+}
+function lastNDays(n){
+  const arr=[];const base=todayStr();
+  for(let i=n-1;i>=0;i--)arr.push(addDays(base,-i));
+  return arr;
+}
+function weekKey(){
+  const d=new Date();const one=new Date(d.getFullYear(),0,1);
+  const days=Math.floor((d-one)/86400000);
+  const w=Math.ceil((days+one.getDay()+1)/7);
+  return d.getFullYear()+'-W'+w;
+}
+function monthKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1);}
+
+function touchHist(d){
+  d=d||todayStr();
+  if(!S.history[d])S.history[d]={v:0,exp:0,fit:0,mood:'',note:'',err:0,plan:false};
+  return S.history[d];
+}
+function dailyReset(){
+  const t=todayStr();
+  if(S.fitDate!==t){S.fitDate=t;S.fitKcal=0;S.fitMin=0;S.fitStand=0;S.fitClosed=false;S.fitDoneToday=[];S.fitImportDate='';}
+  if(S.planDate!==t){S.planDate=t;S.plans=[];S.planSettled=false;}
+  if(S.validDate!==t){S.validDate=t;S.validCount=0;}
+  if(S.poemDate!==t){S.poemDate=t;S.dailyPoem=-1;S.poemSettled=false;}
+  if(S.wordDate!==t){S.wordDate=t;S.wordDailyCount=0;}
+  if(S.mistakeBreakDate!==t){S.mistakeBreakDate=t;S.mistakeBreakCount=0;}
+  const wk=weekKey(),mk=monthKey();
+  if(S.weekKey!==wk){S.weekKey=wk;S.weekSpent=0;}
+  if(S.monthKey!==mk){S.monthKey=mk;S.monthIn=false;}
+  save();
+}
+dailyReset();
+
+/* 日期季节 */
+function getSeason(m){return m>=3&&m<=5?'春':m>=6&&m<=8?'夏':m>=9&&m<=11?'秋':'冬';}
+function getSeasonPoem(s){return s==='春'?'春·杏花微雨，刀宜轻':s==='夏'?'夏·荷风骤雨，刀宜快':s==='秋'?'秋·霜叶寒江，刀宜沉':'冬·寒雨楚箫，刀宜静';}
+function getShichen(h){const idx=Math.floor((h+1)/2)%12;return ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'][idx]+'时';}
+function updateDateBar(){
+  const d=new Date();
+  const wd=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()];
+  const s=getSeason(d.getMonth()+1);
+  document.getElementById('dateMain').textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 '+wd+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' '+getShichen(d.getHours());
+  document.getElementById('seasonBadge').textContent=s+'季';
+  document.getElementById('seasonPoem').textContent=getSeasonPoem(s);
+  document.getElementById('heroSeason').textContent=s==='春'?'春杏':s==='夏'?'夏荷':s==='秋'?'秋霜':'冬雨';
+}
+updateDateBar();setInterval(updateDateBar,30000);
+
+const rainBox=document.getElementById('rain');
+for(let i=0;i<16;i++){
+  const d=document.createElement('i');
+  d.style.left=(Math.random()*100)+'%';
+  d.style.animationDuration=(0.7+Math.random()*1.3)+'s';
+  d.style.animationDelay=(Math.random()*2)+'s';
+  d.style.opacity=0.25+Math.random()*0.6;
+  rainBox.appendChild(d);
+}
+
+const places=[
+ {id:'changan',n:'长安',x:118,y:34,type:'tower',s:'关中平原，八水绕长安，古都山河形胜。'},
+ {id:'jiangnan',n:'江南',x:126,y:40,type:'water',s:'长江下游，水网密布，梅雨与季风。'},
+ {id:'dunhuang',n:'敦煌',x:104,y:30,type:'desert',s:'河西走廊西端，绿洲农业与风蚀地貌。'},
+ {id:'qingzang',n:'青藏',x:100,y:38,type:'snow',s:'世界屋脊，高原气候、冰川冻土、大河源头。'},
+ {id:'mohe',n:'漠河',x:134,y:16,type:'aurora',s:'中国最北，极寒与极昼极夜边缘。'},
+ {id:'nanhai',n:'南海',x:124,y:52,type:'sea',s:'珊瑚礁、季风洋流、海上通道。'},
+ {id:'kyoto',n:'京都',x:156,y:34,type:'firework',s:'盆地地形，季风气候，古都山水格局。'},
+ {id:'alps',n:'阿尔卑斯',x:104,y:26,type:'snow',s:'褶皱山脉，冰川地貌，垂直自然带。'},
+ {id:'iceland',n:'冰岛',x:78,y:14,type:'aurora',s:'板块生长边界，火山、冰川、地热。'},
+ {id:'sahara',n:'撒哈拉',x:98,y:44,type:'desert',s:'副热带高压与信风带控制，荒漠广布。'},
+ {id:'nile',n:'尼罗河',x:108,y:48,type:'water',s:'定期泛滥与绿洲农业，古文明摇篮。'},
+ {id:'amazon',n:'亚马逊',x:48,y:58,type:'forest',s:'赤道低气压带，热带雨林，生物多样性高。'},
+ {id:'rocky',n:'落基山',x:24,y:34,type:'snow',s:'科迪勒拉山系北段，板块碰撞，雪山峡谷。'},
+ {id:'patagonia',n:'巴塔哥尼亚',x:36,y:80,type:'snow',s:'西风带背风坡，荒漠与冰川并存。'},
+ {id:'nz',n:'新西兰',x:178,y:74,type:'forest',s:'环太平洋火山地震带，冰川与地热。'}
+];
+function sceneSVG(type){
+ const map={
+  tower:'<rect width="160" height="100" fill="#141824"/><circle cx="120" cy="24" r="10" fill="#f3d98b" opacity=".5"/><rect x="50" y="45" width="60" height="40" fill="#3a2a22"/><polygon points="44,45 80,18 116,45" fill="#8f6f35"/><rect x="70" y="58" width="20" height="27" fill="#1b1412"/><rect x="30" y="80" width="100" height="20" fill="#1e2a2a"/>',
+  water:'<rect width="160" height="100" fill="#0d1b24"/><circle cx="125" cy="22" r="12" fill="#f3d98b" opacity=".45"/><path d="M0 65 Q40 55 80 65 T160 62 L160 100 L0 100Z" fill="#12303a"/><path d="M30 58 Q50 42 70 58" fill="none" stroke="#8ff0df" stroke-width="2"/><rect x="72" y="50" width="4" height="14" fill="#c9a44a"/>',
+  desert:'<rect width="160" height="100" fill="#211812"/><circle cx="120" cy="28" r="14" fill="#f3d98b" opacity=".6"/><path d="M0 72 Q40 48 80 68 T160 64 L160 100 L0 100Z" fill="#7a5a32"/><path d="M0 84 Q60 68 110 82 T160 80 L160 100 L0 100Z" fill="#4a3420"/>',
+  snow:'<rect width="160" height="100" fill="#101a24"/><polygon points="0,100 35,40 70,80 100,28 160,100" fill="#2c4252"/><polygon points="28,52 35,40 43,52 38,50 35,55 32,50" fill="#e8f4f8"/><polygon points="93,40 100,28 108,42 102,38 98,44" fill="#e8f4f8"/><circle cx="128" cy="22" r="10" fill="#8ff0df" opacity=".4"/>',
+  aurora:'<rect width="160" height="100" fill="#071018"/><path d="M0 30 Q50 5 100 28 T160 20" fill="none" stroke="#2dd4bf" stroke-width="6" opacity=".45"/><path d="M0 42 Q60 18 120 40 T160 35" fill="none" stroke="#b6f08f" stroke-width="3" opacity=".45"/><path d="M0 80 L160 80 L160 100 L0 100Z" fill="#dce8ee"/><circle cx="130" cy="15" r="1.5" fill="#fff"/>',
+  sea:'<rect width="160" height="100" fill="#081a24"/><circle cx="120" cy="24" r="12" fill="#f3d98b" opacity=".45"/><path d="M0 58 Q30 48 60 58 T120 56 T160 58 L160 100 L0 100Z" fill="#114a5a"/><path d="M0 74 Q40 64 80 74 T160 72 L160 100 L0 100Z" fill="#0b3440"/>',
+  firework:'<rect width="160" height="100" fill="#160f1c"/><circle cx="50" cy="34" r="14" fill="none" stroke="#ff9cc2" stroke-width="2" opacity=".7"/><circle cx="112" cy="28" r="10" fill="none" stroke="#f3d98b" stroke-width="2" opacity=".7"/><rect x="54" y="62" width="52" height="22" fill="#2b1f2a"/><polygon points="48,62 80,44 112,62" fill="#5a3a4a"/>',
+  forest:'<rect width="160" height="100" fill="#0b1a14"/><circle cx="30" cy="40" r="18" fill="#173a29"/><circle cx="70" cy="34" r="22" fill="#1f4f37"/><circle cx="115" cy="42" r="18" fill="#173a29"/><rect x="28" y="52" width="6" height="26" fill="#2a1f16"/><rect x="68" y="50" width="7" height="30" fill="#2a1f16"/><rect x="113" y="54" width="6" height="24" fill="#2a1f16"/><path d="M0 82 Q80 72 160 84 L160 100 L0 100Z" fill="#12241c"/>'
+ };
+ return '<svg viewBox="0 0 160 100">'+(map[type]||map.snow)+'</svg>';
+}
+
+const blades={
+ wuli:{n:'物理·机关刀',e:18,t:2},huaxue:{n:'化学·炼金刀',e:18,t:2},dili:{n:'地理·舆图刀',e:22,t:3},
+ shuxue:{n:'数学·天机算',e:26,t:4},yingyu:{n:'英语·铭文刀',e:16,t:2},cuoti:{n:'错题·磨刀',e:14,t:3},fupan:{n:'复盘·收刀',e:10,t:2}
+};
+const levels=[{m:0,t:'初入江湖'},{m:80,t:'寒雨新客'},{m:200,t:'寒雨刀客'},{m:400,t:'楚箫侠客'},{m:700,t:'寒雨游侠'},{m:1100,t:'寒雨楚箫·江湖传说'}];
+const rewardsPool=['青影刀穗','唐刀养护油','宵宫手作烟花','莎莉娜短笺','裂空座鳞光','侠隐残卷','乔治节奏手记','徐霞客舆图残页','寒雨竹箫','青影磨石','呱泡蛙泡沫','甲贺忍蛙手里剑影','篮球护腕','弹力带','电解质水一瓶'];
+
+const planTemplates=[
+ '数学：错题3道+二三级结论1条','物理：专题1节+错题订正','化学：方程式/实验题1组',
+ '地理：气候/地貌图1张+定位','英语：高频词10个（先背后拼）+阅读1篇','语文：诗剑录1首+默写/素材',
+ '健身：篮球/跑步/力量25分钟','复盘：今日错题+手札'
+];
+
+const words=[
+ {en:'abandon',cn:'v. 放弃；抛弃',use:'abandon doing sth；abandon one’s plan',ex:'Never abandon your goal halfway.'},
+ {en:'achieve',cn:'v. 实现；取得',use:'achieve one’s goal；achievement n. 成就',ex:'Hard work helps you achieve your goal.'},
+ {en:'adapt',cn:'v. 适应；改编',use:'adapt to the new environment；adapt A for B',ex:'You must adapt to the new environment.'},
+ {en:'approach',cn:'n. 方法；v. 接近',use:'an approach to doing sth',ex:'We need a new approach to solving the problem.'},
+ {en:'benefit',cn:'n./v. 益处；有益于',use:'benefit from；be beneficial to',ex:'Students benefit from reading widely.'},
+ {en:'challenge',cn:'n./v. 挑战',use:'face a challenge；challenging adj.',ex:'Face the challenge instead of running away.'},
+ {en:'concentrate',cn:'v. 集中',use:'concentrate on doing sth',ex:'Concentrate on one task at a time.'},
+ {en:'contribute',cn:'v. 贡献；促成',use:'contribute to；contribution n.',ex:'Exercise contributes to good health.'},
+ {en:'determine',cn:'v. 决定；决心',use:'be determined to do sth',ex:'He is determined to improve his English.'},
+ {en:'environment',cn:'n. 环境',use:'protect the environment',ex:'We should protect the environment.'},
+ {en:'essential',cn:'adj. 必要的；本质的',use:'be essential to/for',ex:'Sleep is essential for memory.'},
+ {en:'expand',cn:'v. 扩大；扩展',use:'expand one’s horizons',ex:'Travel can expand your horizons.'},
+ {en:'flexible',cn:'adj. 灵活的',use:'a flexible schedule',ex:'Make a flexible schedule for review.'},
+ {en:'inspire',cn:'v. 鼓舞；启发',use:'inspire sb to do sth',ex:'His story inspired me to keep going.'},
+ {en:'maintain',cn:'v. 维持；保养',use:'maintain balance',ex:'It is important to maintain a balance between study and rest.'},
+ {en:'participate',cn:'v. 参加',use:'participate in',ex:'She participated in the school sports meet.'},
+ {en:'preserve',cn:'v. 保护；保存',use:'preserve cultural heritage',ex:'We should preserve cultural heritage.'},
+ {en:'reflect',cn:'v. 反映；反思',use:'reflect on；be reflected in',ex:'Take time to reflect on your mistakes.'},
+ {en:'reliable',cn:'adj. 可靠的',use:'rely on；a reliable source',ex:'Make sure the information comes from a reliable source.'},
+ {en:'significant',cn:'adj. 重要的；显著的',use:'a significant difference',ex:'There is a significant difference between the two methods.'},
+ {en:'transform',cn:'v. 转变；改造',use:'transform A into B',ex:'Good habits can transform your life.'},
+ {en:'vary',cn:'v. 变化；不同',use:'vary from ... to ...',ex:'Prices vary from season to season.'}
+];
+
+const mathAll=[
+ {c:'导数',t:'e^x ≥ x+1（x∈R，x=0取等）；ln x ≤ x-1（x>0，x=1取等）。'},
+ {c:'导数',t:'复杂函数先看定义域再求导；找点优先试0、1、e、1/e。'},
+ {c:'数列',t:'裂项：1/[n(n+k)] = 1/k·(1/n - 1/(n+k))。'},
+ {c:'数列',t:'等差：m+n=p+q ⇒ a_m+a_n=a_p+a_q；等比对应乘积相等。'},
+ {c:'数列',t:'错位相减常见结构：(An+B)q^n+C，可速检。'},
+ {c:'立几',t:'外接球：长方体/墙角模型 2R=√(a²+b²+c²)。'},
+ {c:'解几',t:'椭圆点差法：k_AB·k_OM = -b²/a²。'},
+ {c:'解几',t:'抛物线 y²=2px 焦点弦长 |AB|=x1+x2+p，通径2p。'},
+ {c:'向量',t:'极化恒等式：a·b=(|a+b|²-|a-b|²)/4。'},
+ {c:'三角',t:'辅助角：a sin x+b cos x=√(a²+b²)sin(x+φ)。'},
+ {c:'概率',t:'P(A|B)=P(AB)/P(B)；复杂事件先分情况用全概率。'}
+];
+let mathCat='全部';
+
+const poems=[
+ {a:'李白',t:'《侠客行》',l:'十步杀一人，千里不留行。事了拂衣去，深藏身与名。',n:'侠气最盛。写理想、担当、低调锋芒。',c:'侠气'},
+ {a:'李白',t:'《南陵别儿童入京》',l:'仰天大笑出门去，我辈岂是蓬蒿人。',n:'自信与少年气。写不服输、志在远方。',c:'志向'},
+ {a:'李白',t:'《行路难》',l:'长风破浪会有时，直挂云帆济沧海。',n:'逆境中的信念。高考作文高频。',c:'逆境'},
+ {a:'李白',t:'《将进酒》',l:'天生我材必有用，千金散尽还复来。',n:'自我肯定，豪迈自信。',c:'志向'},
+ {a:'李白',t:'《上李邕》',l:'大鹏一日同风起，扶摇直上九万里。',n:'大鹏意象，志向与腾飞。',c:'志向'},
+ {a:'李白',t:'《梦游天姥吟留别》',l:'安能摧眉折腰事权贵，使我不得开心颜。',n:'风骨与独立人格。',c:'风骨'},
+ {a:'李白',t:'《渡荆门送别》',l:'山随平野尽，江入大荒流。',n:'地理空间感强，远行与辽阔。',c:'山河'},
+ {a:'李白',t:'《黄鹤楼送孟浩然之广陵》',l:'孤帆远影碧空尽，唯见长江天际流。',n:'送别与远景，朋友与远行。',c:'友情'},
+ {a:'苏轼',t:'《定风波》',l:'莫听穿林打叶声，何妨吟啸且徐行。竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。',n:'旷达面对风雨。你叫寒雨楚箫，这句很配。',c:'逆境'},
+ {a:'苏轼',t:'《定风波》',l:'回首向来萧瑟处，归去，也无风雨也无晴。',n:'看淡得失，心态与成长。',c:'心态'},
+ {a:'苏轼',t:'《念奴娇·赤壁怀古》',l:'大江东去，浪淘尽，千古风流人物。',n:'时间与英雄，气势大。',c:'山河'},
+ {a:'苏轼',t:'《江城子·密州出猎》',l:'会挽雕弓如满月，西北望，射天狼。',n:'家国与志向，力道足。',c:'家国'},
+ {a:'苏轼',t:'《和董传留别》',l:'粗缯大布裹生涯，腹有诗书气自华。',n:'读书气质，语文积累万能句。',c:'读书'},
+ {a:'苏轼',t:'《临江仙·送钱穆父》',l:'人生如逆旅，我亦是行人。',n:'人生行旅，聚散与前行。',c:'心态'},
+ {a:'苏轼',t:'《望江南·超然台作》',l:'且将新火试新茶，诗酒趁年华。',n:'珍惜年华，青春与当下。',c:'青春'},
+ {a:'苏轼',t:'《水调歌头·黄州快哉亭赠张偓佺》',l:'一点浩然气，千里快哉风。',n:'浩然之气，帅且正。',c:'风骨'},
+ {a:'苏轼',t:'《赤壁赋》',l:'寄蜉蝣于天地，渺沧海之一粟。',n:'个体与天地，哲思。',c:'山河'},
+ {a:'苏轼',t:'《赤壁赋》',l:'惟江上之清风，与山间之明月，耳得之而为声，目遇之而成色。',n:'自然审美，山河与心境。',c:'山河'},
+ {a:'苏轼',t:'《定风波·南海归赠王定国侍人寓娘》',l:'此心安处是吾乡。',n:'安定内心，成长与归属。',c:'心态'},
+ {a:'辛弃疾',t:'《鹧鸪天·送廓之秋试》',l:'鹏北海，凤朝阳，又携书剑路茫茫。',n:'书剑远行，特别适合高考与少年前程。',c:'志向'},
+ {a:'辛弃疾',t:'《太常引》',l:'乘风好去，长空万里，直下看山河。',n:'长空山河，环游世界与地理。',c:'山河'},
+ {a:'王维',t:'《使至塞上》',l:'大漠孤烟直，长河落日圆。',n:'地理景观经典，荒漠与长河。',c:'山河'},
+ {a:'王勃',t:'《送杜少府之任蜀州》',l:'海内存知己，天涯若比邻。',n:'兄弟与远方，环游世界也适用。',c:'友情'},
+ {a:'王勃',t:'《滕王阁序》',l:'老当益壮，宁移白首之心；穷且益坚，不坠青云之志。',n:'逆境志气，高考作文高频。',c:'逆境'},
+ {a:'曹操',t:'《观沧海》',l:'日月之行，若出其中；星汉灿烂，若出其里。',n:'胸襟与天地，气势大。',c:'山河'},
+ {a:'杜甫',t:'《望岳》',l:'会当凌绝顶，一览众山小。',n:'登顶与格局，目标。',c:'志向'},
+ {a:'谭嗣同',t:'《狱中题壁》',l:'我自横刀向天笑，去留肝胆两昆仑。',n:'横刀与肝胆，极帅。',c:'侠气'},
+ {a:'屈原',t:'《离骚》',l:'路漫漫其修远兮，吾将上下而求索。',n:'求索与长路，学习主线。',c:'求索'}
+];
+let poemCat='全部';
+
+const loveChapters=[
+ {id:1,need:30,title:'卷一 · 寒雨初识',text:'你记得她名字里的“菡”，草字头的菡。像荷，安静，却撑得住一场雨。那时候你以为喜欢就是一直靠近，后来才懂，喜欢也要有分寸。'},
+ {id:2,need:150,title:'卷二 · 我的失约',text:'分开不是她的错，是你当时没扛住、没说明白、没变成更稳的人。寒雨楚箫这一刀，先斩自己的逃避。承认问题，比解释更有用。'},
+ {id:3,need:350,title:'卷三 · 把想念磨成刀',text:'想她的时候，不刷手机，不反复翻记录。去写一套题，去画一张图，去把地理里的山河记牢。想念不该让你往下掉，该让你往上升。'},
+ {id:4,need:650,title:'卷四 · 舆图上的约定',text:'你曾想和喜欢的人环游世界。先把世界装进地理，把英语练成路，把数理化练成能走远的底气。'},
+ {id:5,need:1000,title:'卷五 · 重逢之前',text:'等你足够稳、足够强、足够能扛事，再去把话说明白。不是求她回头，是让她看到一个真正长成的寒雨楚箫。她若愿意同行，便一起看世界；若各有路，也不负这场修炼。'}
+];
+
+const events=[
+ {n:'青衫剑客试招',t:'好',e:{exp:8,talent:2},s:'雨里有人递来一剑，你接住了。'},
+ {n:'裂空座掠空',t:'好',e:{luck:5,bond:4},s:'天上龙影一闪，远方突然很近。'},
+ {n:'甲贺忍蛙特训',t:'好',e:{bond:12,exp:4},s:'水手里剑划开雨幕。'},
+ {n:'寒雨洗刀',t:'好',e:{mind:5,talent:2},s:'刀身冷了，心反而静了。'},
+ {n:'古寺残页',t:'好',e:{talent:4,exp:4},s:'捡到半页旧式推导，正好用上。'},
+ {n:'宵宫的灯',t:'好',e:{mind:6,luck:3},s:'烟火气一照，路没那么黑。'},
+ {n:'乔治式转身',t:'好',e:{luck:4,talent:2},s:'丝滑，不急，节奏对了。'},
+ {n:'徐霞客残卷',t:'好',e:{talent:3,luck:3},map:true,s:'舆图上多了一道墨线。'},
+ {n:'荷风来信',t:'好',e:{love:4,mind:3},s:'像肖楚菡名字里的菡，风里有荷气。'},
+ {n:'心魔低语',t:'劫',e:{mind:-5,exp:8,talent:2},s:'很难受，但你把它化成了刀意。'},
+ {n:'寒雨湿重',t:'劫',e:{luck:-2,mind:-2,talent:4},s:'不顺，却逼你看清关键一步。'},
+ {n:'走岔山路',t:'玄',e:{luck:2,talent:2},map:true,s:'走错了，反而看到另一处风景。'},
+ {n:'雨停见虹',t:'好',e:{luck:6,mind:4},s:'寒雨初歇，天边有虹。'},
+ {n:'球场急停跳投',t:'好',e:{body:2,luck:2},s:'像保罗乔治那样，急停，起跳，丝滑。'},
+ {n:'诗魂入梦',t:'好',e:{talent:4,mind:3},s:'李白与苏轼的影子从雨里走过。'}
+];
+
+let blade=null,min=25,left=1500,timer=null,running=false,endAt=0,curMin=25;
+let wordIdx=0,mathIdx=0,noteMood='平静',poemIdx=0,quizMode=false,reviewMode=false;
+let currentCodex='changan';
+let pendingSettle=null;
+let calY=new Date().getFullYear(),calM=new Date().getMonth(),selDate=todayStr();
+
+function lv(){let c=levels[0];for(const l of levels)if(S.exp>=l.m)c=l;return c;}
+function prog(){let i=0;for(let j=0;j<levels.length;j++)if(S.exp>=levels[j].m)i=j;const cur=levels[i],next=levels[i+1];if(!next)return 100;return Math.min(100,(S.exp-cur.m)/(next.m-cur.m)*100);}
+function showTime(){const m=Math.floor(left/60),s=left%60;document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function addLog(t){S.logs.push(todayStr()+'｜'+t);if(S.logs.length>110)S.logs=S.logs.slice(-110);}
+function clamp(){S.mind=Math.max(0,Math.min(100,S.mind));S.luck=Math.max(0,S.luck);S.love=Math.max(0,S.love);S.body=Math.max(0,S.body);}
+function applyEffect(e){
+ if(!e)return '';
+ const map={exp:'刀意',talent:'资质',mind:'心境',luck:'气运',bond:'羁绊',love:'楚菡缘',body:'体魄'};
+ let parts=[];
+ for(const k in e){S[k]=(S[k]||0)+e[k];}
+ clamp();
+ for(const k in e){parts.push((map[k]||k)+(e[k]>=0?'+':'')+e[k]);}
+ return parts.join('，');
+}
+function randomPlace(){const un=places.filter(p=>!S.lit.includes(p.id));if(!un.length)return null;const p=un[Math.floor(Math.random()*un.length)];S.lit.push(p.id);return p;}
+function switchTab(name){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ const t=document.querySelector('.tab[data-tab="'+name+'"]');if(t)t.classList.add('active');
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+ const pg=document.getElementById('page-'+name);if(pg)pg.classList.add('on');
+}
+window.switchTab=switchTab;
+
+function renderBlades(){
+ const box=document.getElementById('blades');box.innerHTML='';
+ Object.keys(blades).forEach(k=>{
+  const b=document.createElement('button');
+  b.className='chip'+(blade===k?' active':'');
+  b.textContent=blades[k].n+'+'+blades[k].e;b.disabled=running;
+  b.onclick=()=>{if(running)return;blade=k;renderBlades();document.getElementById('msg').textContent='已选【'+blades[k].n+'】。定时辰，启程。';};
+  box.appendChild(b);
+ });
+}
+function renderTimes(){
+ const box=document.getElementById('times');box.innerHTML='';
+ [[1,'1分试刀（无收益）'],[15,'15分'],[25,'25分'],[45,'45分']].forEach(([m,t])=>{
+  const b=document.createElement('button');
+  b.className='chip'+(min===m?' active':'');
+  b.textContent=t;b.disabled=running;
+  b.onclick=()=>{if(running)return;min=m;left=m*60;showTime();renderTimes();};
+  box.appendChild(b);
+ });
+}
+function renderStats(){
+ document.getElementById('title').textContent=lv().t;
+ document.getElementById('exp').textContent=S.exp;
+ document.getElementById('fill').style.width=prog()+'%';
+ document.getElementById('talent').textContent=S.talent;
+ document.getElementById('mind').textContent=S.mind;
+ document.getElementById('luck').textContent=S.luck;
+ document.getElementById('bond').textContent=S.bond;
+ document.getElementById('love').textContent=S.love;
+ document.getElementById('body').textContent=S.body;
+ document.getElementById('heroCoins').textContent=S.coins;
+ document.getElementById('validCount').textContent=S.validCount;
+ document.getElementById('validCountHero').textContent=S.validCount+'次';
+}
+function renderMap(){
+ const g=document.getElementById('nodes');g.innerHTML='';
+ places.forEach(p=>{
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);
+  c.setAttribute('r',S.lit.includes(p.id)?'1.5':'1');
+  c.setAttribute('class','node'+(S.lit.includes(p.id)?' lit':''));
+  c.onclick=()=>{openCodex(p.id);switchTab('codex');};
+  g.appendChild(c);
+ });
+ document.getElementById('route').setAttribute('points',places.filter(p=>S.lit.includes(p.id)).map(p=>p.x+','+p.y).join(' '));
+ document.getElementById('litNum').textContent=S.lit.length;
+ document.getElementById('allNum').textContent=places.length;
+}
+function renderCodex(){
+ const grid=document.getElementById('codexGrid');grid.innerHTML='';
+ places.forEach(p=>{
+  const lit=S.lit.includes(p.id);
+  const d=document.createElement('div');
+  d.className='codexCard'+(lit?'':' locked');
+  d.innerHTML='<div class="thumb">'+sceneSVG(p.type)+(lit?'':'<div class="lockedTag">未行至</div>')+'</div><div class="codexName">'+p.n+'</div>';
+  d.onclick=()=>openCodex(p.id);
+  grid.appendChild(d);
+ });
+ document.getElementById('codexCount').textContent=S.lit.length;
+ document.getElementById('codexTotal').textContent=places.length;
+ openCodex(currentCodex);
+ renderAllPhotos();
+}
+function openCodex(id){
+ currentCodex=id;
+ const p=places.find(x=>x.id===id)||places[0];
+ const lit=S.lit.includes(p.id);
+ document.getElementById('codexTitle').textContent=p.n+' · 图鉴';
+ document.getElementById('codexDetail').innerHTML=
+  '<div class="sceneBig">'+sceneSVG(p.type)+(lit?'':'<div class="lockMask">尚未行至</div>')+'</div>'+
+  '<div class="knowBox"><span class="gold">'+p.n+'</span>｜'+p.s+'<br>状态：'+(lit?'<span class="cyan">已收集</span>':'<span class="small">未收集</span>')+'</div>'+
+  '<div class="actions"><button id="addPhotoBtn">为'+p.n+'添加实景照片</button></div>'+
+  '<input type="file" id="photoInput" accept="image/*" style="display:none">'+
+  '<div id="placePhotos" class="photoGrid"></div>';
+ document.getElementById('addPhotoBtn').onclick=()=>document.getElementById('photoInput').click();
+ document.getElementById('photoInput').onchange=handlePhoto;
+ renderPlacePhotos(p.id);
+}
+window.openCodex=openCodex;
+
+/* 图片压缩与相册 */
+function compressImage(file,cb){
+ const reader=new FileReader();
+ reader.onload=e=>{
+  const img=new Image();
+  img.onload=()=>{
+   const maxW=320;let w=img.width,h=img.height;
+   if(w>maxW){h=Math.round(h*maxW/w);w=maxW;}
+   const c=document.createElement('canvas');c.width=w;c.height=h;
+   const ctx=c.getContext('2d');ctx.drawImage(img,0,0,w,h);
+   cb(c.toDataURL('image/jpeg',0.62));
+  };
+  img.src=e.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+function handlePhoto(ev){
+ const file=ev.target.files&&ev.target.files[0];
+ if(!file)return;
+ if(S.photos.length>=20){alert('最多20张照片，先删一些再添加。');ev.target.value='';return;}
+ compressImage(file,data=>{
+  const p=places.find(x=>x.id===currentCodex)||places[0];
+  const item={id:Date.now()+''+Math.floor(Math.random()*1000),placeId:p.id,placeName:p.n,date:todayStr(),data:data};
+  S.photos.push(item);
+  const ok=save();
+  if(!ok){S.photos.pop();}
+  else{renderPlacePhotos(currentCodex);renderAllPhotos();}
+  ev.target.value='';
+ });
+}
+function renderPlacePhotos(placeId){
+ const box=document.getElementById('placePhotos');if(!box)return;
+ const list=S.photos.filter(x=>x.placeId===placeId);
+ if(!list.length){box.innerHTML='<p class="small">这里还没有实景照片。</p>';return;}
+ box.innerHTML=list.map(ph=>'<div class="photoItem"><img src="'+ph.data+'"><div class="photoCap">'+ph.date+'</div><button class="photoDel" onclick="delPhoto(\''+ph.id+'\')">删</button></div>').join('');
+}
+function renderAllPhotos(){
+ const box=document.getElementById('allPhotos');
+ if(!box)return;
+ if(!S.photos.length){box.innerHTML='<p class="small">相册空。去上面地点详情里添加手机照片/截图。</p>';return;}
+ box.innerHTML=S.photos.slice().reverse().map(ph=>'<div class="photoItem"><img src="'+ph.data+'"><div class="photoCap">'+ph.placeName+'｜'+ph.date+'</div><button class="photoDel" onclick="delPhoto(\''+ph.id+'\')">删</button></div>').join('');
+}
+window.delPhoto=function(id){
+ if(!confirm('删除这张照片？'))return;
+ S.photos=S.photos.filter(x=>x.id!==id);
+ save();renderCodex();
+};
+
+function renderPoke(){
+ let name='呱泡蛙',need=50,stage='初阶',info='白瓷泡沫里藏着水手里剑。';
+ if(S.bond>=400){name='羁绊进化·甲贺忍蛙';need=9999;stage='羁绊进化';info='羁绊不是口号，是一次次收刀磨出来的。';}
+ else if(S.bond>=200){name='甲贺忍蛙';need=400;stage='最终形态';info='冷静、利落，像唐刀出鞘。';}
+ else if(S.bond>=50){name='呱头蛙';need=200;stage='二阶';info='弹跳更稳，方向更清。';}
+ document.getElementById('pokeName').textContent=name;
+ document.getElementById('pokeStage').textContent='羁绊 '+S.bond+' / '+need+'｜'+stage;
+ document.getElementById('pokeFill').style.width=Math.min(100,(S.bond/need)*100)+'%';
+ document.getElementById('pokeInfo').textContent=info;
+ const art=document.getElementById('pokeArt');
+ if(S.bond>=200)art.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#123c52"/><path d="M30 62 Q50 26 70 62 Q58 54 50 68 Q42 54 30 62Z" fill="#2b7ea1" stroke="#8ff0df" stroke-width="2"/><circle cx="42" cy="52" r="3" fill="#f3d98b"/><circle cx="58" cy="52" r="3" fill="#f3d98b"/></svg>';
+ else if(S.bond>=50)art.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#123342"/><path d="M32 64 Q50 32 68 64 Q56 58 50 70 Q44 58 32 64Z" fill="#357f9b" stroke="#8ff0df" stroke-width="2"/><circle cx="42" cy="54" r="3" fill="#f3d98b"/><circle cx="58" cy="54" r="3" fill="#f3d98b"/></svg>';
+ else art.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#102c3a"/><path d="M34 62 Q50 36 66 62 Q56 58 50 68 Q44 58 34 62Z" fill="#4a9fbe" stroke="#8ff0df" stroke-width="2"/><circle cx="43" cy="55" r="3" fill="#f3d98b"/><circle cx="57" cy="55" r="3" fill="#f3d98b"/></svg>';
+ document.getElementById('rayFill').style.width=Math.min(100,(S.bond/300)*100)+'%';
+ document.getElementById('rayText').textContent=S.bond>=300?'Mega 裂空座：已觉醒。画龙点睛，天空为你让路。':'Mega 裂空座：未觉醒（羁绊300）';
+}
+function renderLove(){
+ const box=document.getElementById('loveList');box.innerHTML='';
+ loveChapters.forEach(ch=>{
+  const unlocked=S.exp>=ch.need,done=S.loveUnlocked.includes(ch.id);
+  const d=document.createElement('div');
+  d.className='letter'+(unlocked?'':' lock');
+  d.innerHTML='<div class="gold">'+ch.title+'</div><div class="small">需要真实刀意 '+ch.need+'（当前 '+S.exp+'）</div>'+(unlocked?('<div>'+ch.text+'</div>'+(done?'<div class="cyan small">已读</div>':'<button class="mainBtn" onclick="readLove('+ch.id+')">读这一卷</button>')):'<div class="small">尚未解锁。先去真实修行。</div>');
+  box.appendChild(d);
+ });
+}
+window.readLove=function(id){
+ if(S.loveUnlocked.includes(id))return;
+ S.loveUnlocked.push(id);S.love+=2;clamp();
+ addLog('楚菡线｜读卷'+id+'｜楚菡缘+2（不增刀意/不加钱）');
+ save();renderAll();
+ document.getElementById('loveMsg').textContent='这一卷读完了。别停在情绪里，回到刀法上。';
+};
+
+function renderPlanTemplates(){
+ const box=document.getElementById('planTemplates');box.innerHTML='';
+ planTemplates.forEach(t=>{
+  const b=document.createElement('button');b.className='chip';b.textContent=t;
+  b.onclick=()=>addPlanText(t);box.appendChild(b);
+ });
+}
+function addPlanText(txt){
+ if(S.plans.length>=6){document.getElementById('compMsg').textContent='今日计划最多6条。';return;}
+ if(S.plans.some(p=>p.text===txt)){document.getElementById('compMsg').textContent='这条已在计划里。';return;}
+ S.plans.push({text:txt,done:false});save();renderAll();
+}
+function renderPlans(){
+ const box=document.getElementById('plans');
+ if(!S.plans.length){box.innerHTML='<p class="small">今日还未立旗。点上面的参考，或自己写一条。</p>';}
+ else{
+  box.innerHTML='';
+  S.plans.forEach((p,i)=>{
+   const d=document.createElement('div');
+   d.className='planItem'+(p.done?' done':'');
+   d.innerHTML='<div class="planCheck">'+(p.done?'✓':'')+'</div><div class="planText">'+p.text+'</div><button class="smallBtn">删</button>';
+   d.querySelector('.planCheck').onclick=()=>{S.plans[i].done=!S.plans[i].done;save();renderAll();};
+   d.querySelector('.smallBtn').onclick=()=>{S.plans.splice(i,1);save();renderAll();};
+   box.appendChild(d);
+  });
+ }
+ const done=S.plans.filter(p=>p.done).length;
+ const can=!S.planSettled&&S.validCount>=1&&done>=1;
+ document.getElementById('settlePlans').disabled=!can;
+ let st='今日完成 '+done+'/'+S.plans.length+'｜有效修行 '+S.validCount+' 次｜';
+ if(S.planSettled)st+='已兑现';
+ else if(S.validCount<1)st+='需先完成一次有效修行';
+ else if(done<1)st+='至少完成一条';
+ else st+='可兑现（每天一次，不加钱）';
+ document.getElementById('planStatus').textContent=st;
+}
+function settlePlans(){
+ dailyReset();
+ if(S.planSettled){document.getElementById('compMsg').textContent='今日计划已兑现。';return;}
+ if(S.validCount<1){document.getElementById('compMsg').textContent='今天还没完成有效修行，计划不能兑现。';return;}
+ const done=S.plans.filter(p=>p.done);
+ if(!done.length){document.getElementById('compMsg').textContent='至少完成一条计划。';return;}
+ let exp=done.length*4,talent=done.length,extra='';
+ if(done.length===S.plans.length&&S.plans.length>0){exp+=6;S.luck+=2;extra='；全部完成额外刀意+6 气运+2';}
+ S.exp+=exp;S.talent+=talent;S.planSettled=true;clamp();
+ const h=touchHist();h.plan=true;h.exp=(h.exp||0)+exp;
+ addLog('每日计划兑现｜完成'+done.length+'条｜刀意+'+exp+' 资质+'+talent+extra);
+ save();renderAll();
+ document.getElementById('compMsg').textContent='计划兑现：刀意+'+exp+'，资质+'+talent+extra;
+}
+
+function renderMoods(){
+ const box=document.getElementById('moods');box.innerHTML='';
+ ['平静','想学习','难过','想她','和兄弟','出行/地理'].forEach(m=>{
+  const b=document.createElement('button');b.className='chip'+(noteMood===m?' active':'');b.textContent=m;
+  b.onclick=()=>{noteMood=m;renderMoods();};box.appendChild(b);
+ });
+}
+function renderNotes(){
+ const box=document.getElementById('notes');
+ if(!S.notes.length){box.innerHTML='<p class="small">还没有手札。</p>';return;}
+ box.innerHTML=S.notes.slice(-6).reverse().map(n=>'<div class="noteItem"><span class="gold">'+n.date+'｜'+n.mood+'</span><br>'+n.text+'<br><span class="small">'+n.effect+'</span></div>').join('');
+}
+function saveNote(){
+ const txt=document.getElementById('noteText').value.trim();
+ if(txt.length<30){document.getElementById('noteMsg').textContent='至少写30字，别敷衍自己。';return;}
+ const today=todayStr();const first=S.lastNote!==today;
+ let e={};
+ if(noteMood==='难过'){e.mind=-3;e.talent+=2;e.exp+=4;}
+ else if(noteMood==='想学习'){e.exp+=4;e.talent+=2;e.mind+=1;}
+ else if(noteMood==='想她'){e.love+=4;e.mind+=1;}
+ else if(noteMood==='和兄弟'){e.luck+=3;e.bond+=5;}
+ else if(noteMood==='出行/地理'){e.luck+=2;e.talent+=1;}
+ else{e.mind+=2;e.exp+=2;}
+ if(/难过|烦|累|崩|压力|哭|差/.test(txt)){e.mind-=2;e.talent+=2;e.exp+=3;}
+ if(/数学|物理|化学|地理|英语|题|背|复习|复盘|错题/.test(txt)){e.exp+=4;e.talent+=2;}
+ if(/楚菡|她|荷|菡/.test(txt)){e.love+=3;e.mind+=1;}
+ if(/兄弟|篮球|乔治|宝可梦|忍蛙|裂空座|宵宫|莎莉娜/.test(txt)){e.luck+=2;e.bond+=4;}
+ if(/世界|旅行|徐霞客|山河|环游/.test(txt)){e.luck+=3;e.talent+=1;}
+ if(/健身|跑步|俯卧撑|训练|体能|篮球/.test(txt)){e.body+=2;}
+ if(!first){for(const k in e)e[k]=Math.floor(e[k]/2);}
+ let eff=applyEffect(e);
+ if(first&&Math.random()<0.7){const ev=events[Math.floor(Math.random()*events.length)];eff+='｜手札奇遇：'+ev.n+'（'+applyEffect(ev.e)+'）';}
+ if(first&&(/世界|旅行|徐霞客|山河|环游/.test(txt)||Math.random()<0.35)){const p=randomPlace();if(p)eff+='｜点亮'+p.n;}
+ if(!first)eff='仅记录（今日第一篇已生效）';
+ S.notes.push({date:today,mood:noteMood,text:txt,effect:eff});
+ if(S.notes.length>50)S.notes=S.notes.slice(-50);
+ const h=touchHist();h.mood=noteMood;h.note=txt.slice(0,40);
+ if(first)S.lastNote=today;
+ addLog('手札｜'+noteMood+'｜'+eff);
+ save();
+ document.getElementById('noteText').value='';
+ document.getElementById('noteCount').textContent='0';
+ document.getElementById('noteMsg').textContent='已落笔。'+eff;
+ renderAll();
+}
+
+function arc(circle,r,pct){const c=2*Math.PI*r;circle.style.strokeDasharray=c;circle.style.strokeDashoffset=c*(1-Math.min(1,Math.max(0,pct)));}
+function renderFit(){
+ dailyReset();
+ document.getElementById('fitKcal').textContent=S.fitKcal;
+ document.getElementById('fitMin').textContent=S.fitMin;
+ document.getElementById('fitStand').textContent=S.fitStand;
+ document.getElementById('goalKcal').textContent=S.fitGoalKcal;
+ document.getElementById('goalMin').textContent=S.fitGoalMin;
+ document.getElementById('goalStand').textContent=S.fitGoalStand;
+ document.getElementById('fitBody').textContent=S.body;
+ const all=S.fitKcal>=S.fitGoalKcal&&S.fitMin>=S.fitGoalMin&&S.fitStand>=S.fitGoalStand;
+ if(all&&!S.fitClosed){S.fitClosed=true;S.body+=3;S.luck+=2;S.exp+=8;clamp();addLog('苹果三环闭合｜体魄+3 气运+2 刀意+8');save();}
+ document.getElementById('ringClosed').textContent=(S.fitClosed||all)?'已闭合':'否';
+ arc(document.getElementById('ringR'),42,S.fitKcal/S.fitGoalKcal);
+ arc(document.getElementById('ringG'),33,S.fitMin/S.fitGoalMin);
+ arc(document.getElementById('ringB'),25,S.fitStand/S.fitGoalStand);
+ const fl=document.getElementById('fitLogs');
+ fl.innerHTML=S.fitLogs.length?S.fitLogs.slice(-8).reverse().map(x=>'<div class="log">'+x+'</div>').join(''):'<p class="small">暂无训练记录。</p>';
+ document.getElementById('fitDoneTxt').textContent='今日已记：'+(S.fitDoneToday.length?S.fitDoneToday.join('、'):'无');
+ document.getElementById('heightInput').value=S.height;
+ document.getElementById('weightInput').value=S.weightJin;
+ const h=S.height/100,kg=S.weightJin/2,bmi=kg/(h*h);
+ let st='正常';if(bmi<18.5)st='偏瘦';else if(bmi<24)st='正常上限附近';else if(bmi<28)st='偏壮/轻微超重';
+ document.getElementById('bodyInfo').innerHTML='<span class="gold">身高 '+S.height+'cm｜体重 '+S.weightJin+'斤（'+kg.toFixed(1)+'kg）</span><br>BMI：<span class="cyan">'+bmi.toFixed(1)+'</span>（'+st+'）<br>建议：塑形/篮球体能为主，别极端节食；蛋白质约 110~130g/天，饮水 2.2~2.5L/天。';
+}
+function recordFit(){
+ dailyReset();
+ const proj=document.getElementById('fitProject').value;
+ const m=parseInt(document.getElementById('fitMinutes').value,10);
+ if(!m||m<5||m>180){document.getElementById('fitMsg').textContent='分钟数填5~180。';return;}
+ if(S.fitDoneToday.length>=3){document.getElementById('fitMsg').textContent='今日最多记3项，防乱点。';return;}
+ if(S.fitDoneToday.includes(proj)){document.getElementById('fitMsg').textContent='这个项目今天已记过。';return;}
+ const kcalMap={'篮球':8,'跑步':9,'力量':7,'拉伸':4,'其他':5};
+ const kcal=Math.round(m*(kcalMap[proj]||5));
+ S.fitMin+=m;S.fitKcal+=kcal;S.fitStand=Math.min(S.fitGoalStand+2,S.fitStand+1);
+ S.fitDoneToday.push(proj);S.body+=1;
+ const eff=applyEffect({body:1,exp:Math.floor(m/4),luck:1});
+ const h=touchHist();h.fit=(h.fit||0)+m;
+ const log=todayStr()+'｜'+proj+'｜'+m+'分钟 '+kcal+'千卡｜'+eff;
+ S.fitLogs.push(log);if(S.fitLogs.length>60)S.fitLogs=S.fitLogs.slice(-60);
+ addLog('健身｜'+proj+' '+m+'分钟｜'+eff);
+ save();document.getElementById('fitMinutes').value='';renderAll();
+ document.getElementById('fitMsg').textContent='已记入：'+proj+' '+m+'分钟，'+eff;
+}
+function parseFit(){
+ dailyReset();
+ if(S.fitImportDate===todayStr()){document.getElementById('fitMsg').textContent='今日已导入过摘要。';return;}
+ const txt=document.getElementById('fitImport').value;
+ let min=0,kcal=0,stand=0;
+ const m1=txt.match(/(\d+(?:\.\d+)?)\s*(?:分钟|min)/i);if(m1)min=Math.round(parseFloat(m1[1]));
+ const m2=txt.match(/(\d+(?:\.\d+)?)\s*(?:千卡|大卡|kcal|卡)/i);if(m2)kcal=Math.round(parseFloat(m2[1]));
+ const m3=txt.match(/(\d+(?:\.\d+)?)\s*(?:小时|h)/i);if(m3&&!m1)min=Math.round(parseFloat(m3[1])*60);
+ const m4=txt.match(/(?:站立|打卡|站)\s*(\d+)/);if(m4)stand=Math.round(parseFloat(m4[1]));
+ if(!min&&!kcal&&!stand){document.getElementById('fitMsg').textContent='没解析到数字，写成“锻炼30分钟，活动260千卡，站立8”。';return;}
+ S.fitMin+=min;S.fitKcal+=kcal;S.fitStand+=stand;S.fitImportDate=todayStr();
+ const eff=applyEffect({body:Math.max(1,Math.floor((min+kcal/10)/30)),exp:Math.floor(min/4),luck:1});
+ const h=touchHist();h.fit=(h.fit||0)+min;
+ const log=todayStr()+'｜健康摘要导入｜'+min+'分 '+kcal+'卡 站立'+stand+'｜'+eff;
+ S.fitLogs.push(log);addLog('健身摘要导入｜'+min+'分 '+kcal+'卡｜'+eff);
+ save();renderAll();document.getElementById('fitMsg').textContent='已计入三环：'+min+'分/'+kcal+'卡/站立'+stand+'。';
+}
+
+function renderPoemCats(){
+ const box=document.getElementById('poemCats');box.innerHTML='';
+ ['全部','侠气','志向','逆境','山河','友情','风骨','心态','家国','读书','青春','求索'].forEach(c=>{
+  const b=document.createElement('button');b.className='chip'+(poemCat===c?' active':'');b.textContent=c;
+  b.onclick=()=>{poemCat=c;poemIdx=0;renderPoem();renderPoemCats();};box.appendChild(b);
+ });
+}
+function poemList(){return poemCat==='全部'?poems:poems.filter(p=>p.c===poemCat);}
+function renderPoem(){
+ const list=poemList();if(!list.length)return;
+ const p=list[poemIdx%list.length];
+ document.getElementById('poemLine').textContent=p.l;
+ document.getElementById('poemMeta').textContent='—— '+p.a+' '+p.t+'（'+p.c+'）';
+ document.getElementById('poemNote').textContent=p.n;
+ const globalIdx=poems.indexOf(p);
+ const settled=S.dailyPoem===globalIdx&&S.poemSettled;
+ document.getElementById('settlePoem').disabled=S.dailyPoem!==globalIdx||S.validCount<1||S.poemSettled;
+ let txt='今日佩诗：';
+ if(S.dailyPoem<0)txt+='未选';
+ else{const dp=poems[S.dailyPoem%poems.length];txt+=dp.a+dp.t+(settled?'（已兑现）':'（已选，待有效修行后兑现）');}
+ document.getElementById('dailyPoemTxt').textContent=txt;
+}
+function setDailyPoem(){
+ const list=poemList();const p=list[poemIdx%list.length];const gi=poems.indexOf(p);
+ if(S.poemSettled){document.getElementById('poemMsg').textContent='今日佩诗已兑现，不能换刷。';return;}
+ S.dailyPoem=gi;S.poemSettled=false;save();renderPoem();
+ document.getElementById('poemMsg').textContent='已设为今日佩诗。完成一次有效修行后可兑现+1资质。';
+}
+function settlePoem(){
+ dailyReset();
+ if(S.dailyPoem<0){document.getElementById('poemMsg').textContent='先设今日佩诗。';return;}
+ if(S.poemSettled){document.getElementById('poemMsg').textContent='今日已兑现。';return;}
+ if(S.validCount<1){document.getElementById('poemMsg').textContent='今天还没完成有效修行，先别兑现。';return;}
+ S.poemSettled=true;S.talent+=1;clamp();addLog('今日佩诗兑现｜+1资质（不加钱）');
+ save();renderAll();document.getElementById('poemMsg').textContent='佩诗兑现：资质+1。';
+}
+
+function currentWord(){
+ if(reviewMode&&S.wrongWords.length){
+  const en=S.wrongWords[Math.floor(Math.random()*S.wrongWords.length)];
+  const w=words.find(x=>x.en===en);if(w)return w;
+ }
+ return words[wordIdx%words.length];
+}
+function renderWord(){
+ const w=currentWord();
+ document.getElementById('wEn').textContent=w.en;
+ document.getElementById('wCn').textContent=w.cn;
+ document.getElementById('wUse').textContent='搭配：'+w.use;
+ document.getElementById('wEx').textContent='例句：'+w.ex;
+ document.getElementById('qCn').textContent=w.cn;
+ document.getElementById('qUse').textContent='搭配：'+w.use;
+ document.getElementById('wordReveal').textContent='';
+ document.getElementById('masteredNum').textContent=S.mastered.length;
+ document.getElementById('wordDaily').textContent=S.wordDailyCount;
+ document.getElementById('wrongNum').textContent=S.wrongWords.length;
+ if(quizMode){document.getElementById('wordLearn').style.display='none';document.getElementById('wordQuiz').style.display='block';}
+ else{document.getElementById('wordLearn').style.display='block';document.getElementById('wordQuiz').style.display='none';}
+}
+function verifyWord(){
+ const w=currentWord();
+ const val=document.getElementById('wordInput').value.trim().toLowerCase();
+ if(!val){document.getElementById('wordMsg').textContent='先拼写再验证。';return;}
+ if(val===w.en.toLowerCase()){
+  document.getElementById('wordReveal').textContent='拼写正确：'+w.en;
+  S.wrongWords=S.wrongWords.filter(x=>x!==w.en);
+  if(S.mastered.includes(w.en)){document.getElementById('wordMsg').textContent='这个词已掌握过。';save();renderWord();return;}
+  S.mastered.push(w.en);
+  if(S.wordDailyCount<5){S.wordDailyCount++;S.exp+=4;S.talent+=1;clamp();addLog('英语铭文｜掌握“'+w.en+'”｜刀意+4 资质+1（不加钱）');document.getElementById('wordMsg').textContent='铭文已成：'+w.en+'，刀意+4 资质+1。';}
+  else{document.getElementById('wordMsg').textContent='拼对了，但今日5个新词奖励已满，只记掌握。';}
+  save();renderAll();
+ }else{
+  if(!S.wrongWords.includes(w.en))S.wrongWords.push(w.en);
+  document.getElementById('wordReveal').textContent='拼写不对，再看看：'+w.en;
+  document.getElementById('wordMsg').textContent='已进错词本，改天复习。';
+  save();renderWord();
+ }
+}
+
+function renderMathCats(){
+ const box=document.getElementById('mathCats');box.innerHTML='';
+ ['全部','导数','数列','立几','解几','向量','三角','概率'].forEach(c=>{
+  const b=document.createElement('button');b.className='chip'+(mathCat===c?' active':'');b.textContent=c;
+  b.onclick=()=>{mathCat=c;mathIdx=0;renderMath();renderMathCats();};box.appendChild(b);
+ });
+}
+function mathList(){return mathCat==='全部'?mathAll:mathAll.filter(x=>x.c===mathCat);}
+function renderMath(){
+ const list=mathList();if(!list.length)return;
+ const m=list[mathIdx%list.length];
+ document.getElementById('mathTip').textContent='【'+m.c+'】'+m.t;
+}
+
+/* 错题本：日期、到期、防刷 */
+function dueMistakes(){
+ const t=todayStr();
+ return S.mistakes.filter(m=>!m.ok&&(m.reviewAt||m.date||t)<=t);
+}
+function renderMistakes(){
+ const box=document.getElementById('mistakeList');
+ if(!S.mistakes.length){box.innerHTML='<p class="small">错题本还空。记“卡住那一步”，不抄全文。</p>';return;}
+ const t=todayStr();
+ box.innerHTML=S.mistakes.slice(-10).reverse().map((m,i)=>{
+  const idx=S.mistakes.length-1-i;
+  const due=!m.ok&&(m.reviewAt||m.date)<=t;
+  return '<div class="mistakeItem"><span class="gold">'+m.date+'｜'+m.sub+'</span>｜'+m.cause+
+   (m.ok?'<span class="okBadge">已破</span>':(due?'<span class="dueBadge">今日待复</span>':''))+
+   '<br>'+m.text+
+   '<br><span class="small">下次复习：'+(m.reviewAt||m.date)+(m.brokenAt?'｜已破于 '+m.brokenAt:'')+'</span><br>'+
+   (m.ok?'':'<button class="smallBtn" onclick="toggleMistake('+idx+')">已破</button> <button class="smallBtn" onclick="postponeMistake('+idx+')">推迟到明天</button> ')+
+   '<button class="smallBtn" onclick="delMistake('+idx+')">删</button></div>';
+ }).join('');
+}
+window.toggleMistake=function(i){
+ const m=S.mistakes[i];if(!m||m.ok)return;
+ m.ok=true;m.brokenAt=todayStr();
+ let eff='';
+ if(S.mistakeBreakCount<3){
+  S.mistakeBreakCount++;S.exp+=3;S.talent+=1;clamp();
+  eff='+3刀意 +1资质';
+  addLog('错题已破｜'+m.sub+'｜'+m.cause+'｜'+eff);
+ }else{
+  eff='今日破题奖励已满，仅标记';
+  addLog('错题已破｜'+m.sub+'｜仅标记');
+ }
+ save();renderAll();document.getElementById('compMsg').textContent='已破：'+m.cause+'（'+eff+'）';
+};
+window.postponeMistake=function(i){
+ const m=S.mistakes[i];if(!m||m.ok)return;
+ m.reviewAt=addDays(todayStr(),1);save();renderAll();
+ document.getElementById('compMsg').textContent='已推迟到明天复习。';
+};
+window.delMistake=function(i){if(!S.mistakes[i])return;S.mistakes.splice(i,1);save();renderAll();};
+
+/* 提醒 */
+function renderReminders(){
+ const due=dueMistakes().length;
+ const noteDone=S.lastNote===todayStr();
+ const planTxt=S.planSettled?'已兑现':(S.plans.length?'待兑现':'未立旗');
+ const txt='今日待复：错题'+due+'｜错词'+S.wrongWords.length+'｜手札'+(noteDone?'已写':'未写')+'｜计划'+planTxt;
+ const hero=document.getElementById('heroReminder');if(hero)hero.textContent=txt;
+ const box=document.getElementById('reviewReminders');
+ if(!box)return;
+ let html='<span class="gold">'+txt+'</span>';
+ const dueList=dueMistakes();
+ if(dueList.length){
+  html+='<br><br><span class="gold">今日待复习错题：</span><br>';
+  dueList.slice(0,5).forEach(m=>{html+='· '+m.sub+'｜'+m.cause+'｜'+(m.text.length>28?m.text.slice(0,28)+'…':m.text)+'<br>';});
+  if(dueList.length>5)html+='…还有 '+(dueList.length-5)+' 道';
+ }else{
+  html+='<br>今天没有到期错题。';
+ }
+ box.innerHTML=html;
+}
+
+/* 日历 */
+function renderCalendar(){
+ const title=document.getElementById('calTitle');
+ title.textContent=calY+'年'+(calM+1)+'月';
+ const grid=document.getElementById('calGrid');
+ const weekNames=['日','一','二','三','四','五','六'];
+ let html=weekNames.map(w=>'<div class="calWeek">'+w+'</div>').join('');
+ const firstDay=new Date(calY,calM,1).getDay();
+ const days=new Date(calY,calM+1,0).getDate();
+ for(let i=0;i<firstDay;i++)html+='<div class="calCell empty"></div>';
+ const today=todayStr();
+ for(let d=1;d<=days;d++){
+  const ds=calY+'-'+String(calM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  const h=S.history[ds];
+  let dots='';
+  if(h){
+   if(h.v>0)dots+='<span class="dot v"></span>';
+   if(h.mood)dots+='<span class="dot m"></span>';
+   if(h.fit>0)dots+='<span class="dot f"></span>';
+   if(h.err>0)dots+='<span class="dot e"></span>';
+   if(h.plan)dots+='<span class="dot p"></span>';
+  }
+  html+='<div class="calCell'+(ds===today?' today':'')+(ds===selDate?' sel':'')+'" onclick="selectCal(\''+ds+'\')"><div class="calDay">'+d+'</div><div class="calDots">'+dots+'</div></div>';
+ }
+ grid.innerHTML=html;
+ renderCalDetail();
+}
+function renderCalDetail(){
+ const box=document.getElementById('calDetail');
+ const h=S.history[selDate];
+ if(!h){box.innerHTML=selDate+'：这一天还没有记录。';return;}
+ let html='<span class="gold">'+selDate+'</span><br>';
+ html+='有效修行：'+(h.v||0)+' 次｜刀意约 +'+(h.exp||0)+'｜健身 '+(h.fit||0)+' 分钟<br>';
+ html+='计划兑现：'+(h.plan?'是':'否')+'｜新增错题：'+(h.err||0)+' 道<br>';
+ if(h.mood)html+='手札心情：'+h.mood+'<br>摘要：'+(h.note||'')+'<br>';
+ box.innerHTML=html;
+}
+window.selectCal=function(ds){selDate=ds;renderCalendar();};
+window.prevMonth=function(){calM--;if(calM<0){calM=11;calY--;}renderCalendar();};
+window.nextMonth=function(){calM++;if(calM>11){calM=0;calY++;}renderCalendar();};
+window.goToday=function(){const d=new Date();calY=d.getFullYear();calM=d.getMonth();selDate=todayStr();renderCalendar();};
+
+/* 周复盘 */
+function buildWeeklyAuto(){
+ const days=lastNDays(7);
+ let v=0,exp=0,fit=0,planDays=0,err=0,notes=0,moods={};
+ days.forEach(d=>{
+  const h=S.history[d];
+  if(!h)return;
+  v+=h.v||0;exp+=h.exp||0;fit+=h.fit||0;
+  if(h.plan)planDays++;
+  err+=h.err||0;
+  if(h.mood){notes++;moods[h.mood]=(moods[h.mood]||0)+1;}
+ });
+ const broken=S.mistakes.filter(m=>m.ok&&m.brokenAt&&days.includes(m.brokenAt)).length;
+ let moodTxt=Object.keys(moods).length?Object.keys(moods).map(k=>k+moods[k]+'次').join('、'):'无';
+ let advice='';
+ if(v<3)advice='这周有效修行偏少，下周先守住“每天至少1次25分钟”，别贪多。';
+ else if(v<8)advice='节奏尚可，下周把计划里的最短板科目多安排1次。';
+ else advice='修行次数不错，注意错题回收和睡眠，别只刷时长。';
+ return '近7日复盘（'+days[0]+' ~ '+days[6]+'）：\n'+
+  '有效修行 '+v+' 次，累计刀意约 +'+exp+'；健身 '+fit+' 分钟；计划兑现 '+planDays+' 天；新增错题 '+err+' 道，已破 '+broken+' 道；手札 '+notes+' 篇。\n'+
+  '心情统计：'+moodTxt+'。\n建议：'+advice;
+}
+function renderWeeklyList(){
+ const box=document.getElementById('weeklyList');
+ if(!S.weeklyReviews.length){box.innerHTML='<p class="small">还没有周复盘记录。</p>';return;}
+ box.innerHTML=S.weeklyReviews.slice(-4).reverse().map(r=>'<div class="log"><span class="gold">'+r.date+'｜'+(r.type==='auto'?'自动':'手动')+'</span><br>'+r.text.replace(/\n/g,'<br>')+'</div>').join('');
+}
+
+/* 钱囊 */
+function renderCoin(){
+ dailyReset();
+ document.getElementById('coinBalance').textContent=S.coins+' 元';
+ document.getElementById('coinGoalTxt').textContent='攒钱目标：'+S.coinGoal+' 元';
+ document.getElementById('coinInput').value=S.coins;
+ document.getElementById('coinGoalInput').value=S.coinGoal;
+ document.getElementById('weekInput').value=S.weekAllow;
+ document.getElementById('monthInput').value=S.monthAllow;
+ document.getElementById('weekPool').textContent=S.weekAllow;
+ document.getElementById('monthPool').textContent=S.monthAllow;
+ document.getElementById('weekSpentTxt').textContent=S.weekSpent;
+ document.getElementById('monthInTxt').textContent=S.monthIn?'是':'否';
+ const pct=S.coinGoal>0?S.coins/S.coinGoal*100:(S.coins>0?100:0);
+ document.getElementById('coinFill').style.width=Math.min(100,Math.max(0,pct))+'%';
+ const box=document.getElementById('coinLedger');
+ if(!S.coinLedger.length){box.innerHTML='<p class="small">还没有现实收支记录。</p>';return;}
+ box.innerHTML=S.coinLedger.slice(-10).reverse().map(x=>'<div class="log">'+x.date+'｜'+(x.type==='income'?'收入 +':'支出 -')+x.amount+' 元｜'+x.note+'</div>').join('');
+}
+
+function renderRewards(){
+ const box=document.getElementById('rewards');
+ box.innerHTML=S.rewards.length?S.rewards.slice(-8).reverse().map(r=>'<div class="reward">'+r+'</div>').join(''):'<p class="small">行囊尚空。完整收刀可能掉奇珍。</p>';
+}
+function renderLogs(){
+ const box=document.getElementById('logs');
+ box.innerHTML=S.logs.length?S.logs.slice(-8).reverse().map(x=>'<div class="log">'+x+'</div>').join(''):'<p class="small">行旅卷尚未落笔。</p>';
+}
+function renderBtns(){
+ document.getElementById('start').disabled=running;
+ document.getElementById('start').textContent=running?'行旅中':'启程';
+ document.getElementById('cancel').disabled=!running;
+}
+
+function renderAll(){
+ renderBlades();renderTimes();renderStats();renderMap();renderCodex();renderPoke();renderLove();
+ renderPlanTemplates();renderPlans();renderMoods();renderNotes();renderFit();
+ renderPoemCats();renderPoem();renderWord();renderMathCats();renderMath();renderMistakes();
+ renderReminders();renderCalendar();renderWeeklyList();
+ renderCoin();renderRewards();renderLogs();renderBtns();
+ document.getElementById('noteCount').textContent=document.getElementById('noteText').value.length;
+ showTime();
+}
+
+/* 计时与收刀确认 */
+function startTrip(){
+ if(!blade){document.getElementById('msg').textContent='先选一门刀法。';return;}
+ if(running)return;
+ running=true;curMin=min;endAt=Date.now()+min*60000;left=min*60;renderAll();
+ document.getElementById('msg').textContent=min===1?'1分试刀：仅测试按钮，无任何收益。':'启程。只有到点并填写完成内容才结算，中途弃刀无收益。';
+ clearInterval(timer);
+ timer=setInterval(()=>{
+  const sec=Math.ceil((endAt-Date.now())/1000);
+  if(sec<=0){left=0;showTime();openSettle();}
+  else{left=sec;showTime();}
+ },500);
+}
+function cancelTrip(){
+ if(!running)return;
+ if(!confirm('时间未到。中途弃刀零收益，确定？'))return;
+ clearInterval(timer);running=false;left=min*60;blade=null;renderAll();
+ document.getElementById('msg').textContent='刀已归鞘，本次无所得。';
+ addLog('中途弃刀｜零收益');save();renderLogs();
+}
+function openSettle(){
+ if(curMin<15){
+  clearInterval(timer);running=false;
+  document.getElementById('msg').textContent='1分试刀结束：无收益。真修行请选15/25/45分。';
+  document.getElementById('eventBox').textContent='试刀不结算，不触发奇遇。';
+  blade=null;left=min*60;renderAll();return;
+ }
+ pendingSettle={blade:blade,curMin:curMin};
+ document.getElementById('settleInfo').textContent='本次：'+blades[blade].n+'｜'+curMin+'分钟。请写实际完成了什么（≥10字），不写不结算。';
+ document.getElementById('settleText').value='';
+ document.getElementById('settleErr').textContent='';
+ document.getElementById('settleModal').classList.add('on');
+}
+function closeSettle(){document.getElementById('settleModal').classList.remove('on');}
+function confirmSettle(){
+ const txt=document.getElementById('settleText').value.trim();
+ if(txt.length<10){document.getElementById('settleErr').textContent='至少10字，写实际完成内容。';return;}
+ if(!pendingSettle){closeSettle();return;}
+ const b=pendingSettle.blade,m=pendingSettle.curMin;
+ pendingSettle=null;closeSettle();
+ clearInterval(timer);running=false;
+ let scale=m===15?0.7:m===25?1:1.6;
+ if(S.validCount>=3)scale*=0.5;
+ const baseExp=Math.round(blades[b].e*scale),baseTal=Math.round(blades[b].t*scale);
+ let base=applyEffect({exp:baseExp,talent:baseTal});
+ S.bond+=Math.round(Math.max(6,blades[b].e/2)*scale);clamp();
+ const ev=events[Math.floor(Math.random()*events.length)];
+ const evEff=applyEffect(ev.e);
+ let mapTxt='';
+ if(ev.map||Math.random()<0.55){const p=randomPlace();if(p)mapTxt='｜点亮'+p.n;}
+ const rw=rewardsPool[Math.floor(Math.random()*rewardsPool.length)];
+ S.rewards.push(rw);if(S.rewards.length>60)S.rewards=S.rewards.slice(-60);
+ S.validCount++;
+ const h=touchHist();h.v=(h.v||0)+1;h.exp=(h.exp||0)+baseExp+(ev.e.exp||0);
+ document.getElementById('eventBox').innerHTML='<span class="gold">【'+ev.t+'】'+ev.n+'</span>｜'+ev.s+'<br><span class="cyan">'+evEff+'</span><br><span class="small">本次记录：'+txt+'</span>';
+ addLog(blades[b].n+' '+m+'分钟｜'+base+'｜奇遇：'+ev.n+'('+evEff+')'+mapTxt+'｜完成：'+txt+'｜得 '+rw);
+ document.getElementById('msg').textContent='收刀。'+ev.n+'：'+ev.s+'（'+evEff+'）';
+ blade=null;left=min*60;save();renderAll();
+}
+function cancelSettle(){
+ pendingSettle=null;closeSettle();
+ clearInterval(timer);running=false;blade=null;left=min*60;
+ document.getElementById('msg').textContent='未写完成内容，本次不结算。';
+ addLog('收刀未确认｜零收益');save();renderAll();
+}
+
+/* 绑定 */
+document.querySelectorAll('.tab').forEach(t=>{t.onclick=()=>switchTab(t.dataset.tab);});
+document.getElementById('start').onclick=startTrip;
+document.getElementById('cancel').onclick=cancelTrip;
+document.getElementById('settleOk').onclick=confirmSettle;
+document.getElementById('settleCancel').onclick=cancelSettle;
+document.getElementById('addPlan').onclick=()=>{const inp=document.getElementById('planInput');const v=inp.value.trim();if(v){addPlanText(v);inp.value='';}};
+document.getElementById('settlePlans').onclick=settlePlans;
+document.getElementById('saveNote').onclick=saveNote;
+document.getElementById('noteText').oninput=()=>{document.getElementById('noteCount').textContent=document.getElementById('noteText').value.length;};
+document.getElementById('recordFit').onclick=recordFit;
+document.getElementById('parseFit').onclick=parseFit;
+document.getElementById('saveBody').onclick=()=>{
+ const h=parseFloat(document.getElementById('heightInput').value),w=parseFloat(document.getElementById('weightInput').value);
+ if(!h||!w){document.getElementById('compMsg').textContent='身高体重填数字。';return;}
+ S.height=h;S.weightJin=w;save();renderFit();document.getElementById('compMsg').textContent='身板数据已更新。';
+};
+document.getElementById('openFitness').onclick=()=>{location.href='x-apple-health://';};
+document.getElementById('openShortcuts').onclick=()=>{location.href='shortcuts://';};
+
+document.getElementById('prevPoem').onclick=()=>{const l=poemList();poemIdx=(poemIdx-1+l.length)%l.length;renderPoem();};
+document.getElementById('nextPoem').onclick=()=>{const l=poemList();poemIdx=(poemIdx+1)%l.length;renderPoem();};
+document.getElementById('randPoem').onclick=()=>{const l=poemList();poemIdx=Math.floor(Math.random()*l.length);renderPoem();};
+document.getElementById('setDailyPoem').onclick=setDailyPoem;
+document.getElementById('settlePoem').onclick=settlePoem;
+
+document.getElementById('startSpell').onclick=()=>{quizMode=true;document.getElementById('wordInput').value='';renderWord();};
+document.getElementById('backLearn').onclick=()=>{quizMode=false;renderWord();};
+document.getElementById('verifyWord').onclick=verifyWord;
+document.getElementById('prevWord').onclick=()=>{quizMode=false;reviewMode=false;wordIdx=(wordIdx-1+words.length)%words.length;renderWord();};
+document.getElementById('nextWord').onclick=()=>{quizMode=false;reviewMode=false;wordIdx=(wordIdx+1)%words.length;renderWord();};
+document.getElementById('reviewWrong').onclick=()=>{
+ if(!S.wrongWords.length){document.getElementById('wordMsg').textContent='错词本是空的。';return;}
+ reviewMode=true;quizMode=true;document.getElementById('wordInput').value='';renderWord();
+};
+document.getElementById('nextMath').onclick=()=>{const l=mathList();mathIdx=(mathIdx+1)%l.length;renderMath();};
+document.getElementById('addMistake').onclick=()=>{
+ const sub=document.getElementById('mistakeSub').value;
+ const cause=document.getElementById('mistakeCause').value.trim();
+ const text=document.getElementById('mistakeText').value.trim();
+ if(cause.length<2||text.length<5){document.getElementById('compMsg').textContent='错题至少写错因和关键步骤。';return;}
+ S.mistakes.push({date:todayStr(),sub:sub,cause:cause,text:text,ok:false,reviewAt:addDays(todayStr(),1),brokenAt:''});
+ if(S.mistakes.length>80)S.mistakes=S.mistakes.slice(-80);
+ const h=touchHist();h.err=(h.err||0)+1;
+ addLog('错题入本｜'+sub+'｜'+cause);
+ save();document.getElementById('mistakeCause').value='';document.getElementById('mistakeText').value='';renderAll();
+ document.getElementById('compMsg').textContent='已入错题本，明天提醒复习。';
+};
+
+document.getElementById('genWeekly').onclick=()=>{
+ const text=buildWeeklyAuto();
+ document.getElementById('weeklyAuto').textContent=text;
+ const today=todayStr();
+ S.weeklyReviews=S.weeklyReviews.filter(r=>!(r.date===today&&r.type==='auto'));
+ S.weeklyReviews.push({date:today,type:'auto',text:text});
+ if(S.weeklyReviews.length>30)S.weeklyReviews=S.weeklyReviews.slice(-30);
+ save();renderWeeklyList();
+};
+document.getElementById('saveWeekly').onclick=()=>{
+ const txt=document.getElementById('weeklyInput').value.trim();
+ if(txt.length<10){document.getElementById('compMsg').textContent='周复盘至少写10字。';return;}
+ S.weeklyReviews.push({date:todayStr(),type:'manual',text:txt});
+ if(S.weeklyReviews.length>30)S.weeklyReviews=S.weeklyReviews.slice(-30);
+ document.getElementById('weeklyInput').value='';save();renderWeeklyList();
+ document.getElementById('compMsg').textContent='手动周复盘已保存。';
+};
+
+document.getElementById('saveCoin').onclick=()=>{
+ const v=parseFloat(document.getElementById('coinInput').value);
+ if(isNaN(v)){document.getElementById('coinMsg').textContent='填数字。';return;}
+ S.coins=v;save();renderCoin();document.getElementById('coinMsg').textContent='已按现实更新余额。';
+};
+document.getElementById('saveGoal').onclick=()=>{
+ const v=parseFloat(document.getElementById('coinGoalInput').value);
+ if(isNaN(v)||v<0){document.getElementById('coinMsg').textContent='目标填非负数字。';return;}
+ S.coinGoal=v;save();renderCoin();document.getElementById('coinMsg').textContent='攒钱目标已保存。';
+};
+document.getElementById('saveAllow').onclick=()=>{
+ const w=parseFloat(document.getElementById('weekInput').value),m=parseFloat(document.getElementById('monthInput').value);
+ if(isNaN(w)||isNaN(m)){document.getElementById('coinMsg').textContent='饭钱/零花填数字。';return;}
+ S.weekAllow=w;S.monthAllow=m;save();renderCoin();document.getElementById('coinMsg').textContent='饭钱/零花已更新。';
+};
+document.getElementById('weekSpendBtn').onclick=()=>{
+ const v=parseFloat(prompt('本周饭钱花了多少？'));
+ if(isNaN(v)||v<0){document.getElementById('coinMsg').textContent='填数字。';return;}
+ S.weekSpent+=v;
+ S.coinLedger.push({date:todayStr(),type:'expense',amount:v,note:'本周饭钱支出（预算池）'});
+ if(S.coinLedger.length>100)S.coinLedger=S.coinLedger.slice(-100);
+ save();renderAll();document.getElementById('coinMsg').textContent='已记本周饭钱支出 '+v+' 元。';
+};
+document.getElementById('weekSettleBtn').onclick=()=>{
+ const rest=S.weekAllow-S.weekSpent;
+ if(rest<=0){document.getElementById('coinMsg').textContent='本周没有剩余可转。';return;}
+ if(!confirm('把本周剩余 '+rest+' 元转入余额？'))return;
+ S.coins+=rest;
+ S.coinLedger.push({date:todayStr(),type:'income',amount:rest,note:'周饭钱结余转入'});
+ S.weekSpent=S.weekAllow;
+ if(S.coinLedger.length>100)S.coinLedger=S.coinLedger.slice(-100);
+ save();renderAll();document.getElementById('coinMsg').textContent='已转入余额 '+rest+' 元。';
+};
+document.getElementById('monthInBtn').onclick=()=>{
+ if(S.monthIn){document.getElementById('coinMsg').textContent='本月零花已入账，不重复。';return;}
+ S.monthIn=true;S.coins+=S.monthAllow;
+ S.coinLedger.push({date:todayStr(),type:'income',amount:S.monthAllow,note:'本月零花入账'});
+ save();renderAll();document.getElementById('coinMsg').textContent='本月零花 '+S.monthAllow+' 元已入账。';
+};
+document.getElementById('monthResetBtn').onclick=()=>{
+ if(!confirm('新月重置“零花已入账”标记？'))return;
+ S.monthIn=false;save();renderCoin();document.getElementById('coinMsg').textContent='已重置月标记。';
+};
+document.getElementById('addLedger').onclick=()=>{
+ const type=document.getElementById('ledgerType').value;
+ const amount=parseFloat(document.getElementById('ledgerAmount').value);
+ const note=document.getElementById('ledgerNote').value.trim()||'无备注';
+ if(!amount||amount<=0){document.getElementById('coinMsg').textContent='金额填大于0。';return;}
+ if(type==='income')S.coins+=amount;else S.coins-=amount;
+ S.coinLedger.push({date:todayStr(),type:type,amount:amount,note:note});
+ if(S.coinLedger.length>100)S.coinLedger=S.coinLedger.slice(-100);
+ save();document.getElementById('ledgerAmount').value='';document.getElementById('ledgerNote').value='';
+ renderAll();document.getElementById('coinMsg').textContent='已按现实记一笔。';
+};
+
+document.getElementById('exportBtn').onclick=()=>{
+ document.getElementById('saveBox').value=JSON.stringify(S);
+ document.getElementById('compMsg').textContent='存档已生成，复制保存到备忘录。';
+};
+document.getElementById('importBtn').onclick=()=>{
+ try{
+  const obj=JSON.parse(document.getElementById('saveBox').value);
+  if(obj&&typeof obj==='object'){S=Object.assign({},DEF,obj);dailyReset();save();renderAll();document.getElementById('compMsg').textContent='存档已导入。';}
+ }catch(e){document.getElementById('compMsg').textContent='存档格式不对。';}
+};
+document.getElementById('resetBtn').onclick=()=>{
+ if(confirm('清空全部记录？（现实余额和照片也会清零）')){
+  S=Object.assign({},DEF,{fitDate:todayStr(),planDate:todayStr(),validDate:todayStr(),poemDate:todayStr(),wordDate:todayStr()});
+  save();renderAll();
+ }
+};
+
+renderAll();
+</script>
+</body>
+</html>
