@@ -1707,6 +1707,26 @@ document.getElementById('resetBtn').onclick=()=>{
 };
 
 renderAll();
+</script><style>
+.modalBg{position:fixed!important;inset:0!important;background:#000000cc!important;display:none;align-items:flex-end!important;justify-content:center!important;padding:0!important;z-index:9999!important}
+.modalBg.on{display:flex!important}
+.modal{width:100%!important;max-width:580px!important;border:1px solid #8f6f35!important;border-radius:16px 16px 0 0!important;padding:14px 14px 120px!important;background:#0e161e!important;box-shadow:0 0 30px #000!important;max-height:88vh!important;overflow-y:auto!important}
+.modal textarea{font-size:16px!important;min-height:90px}
+.modal .actions{position:sticky;bottom:0;background:#0e161e;padding-top:8px}
+</style>
+<script>
+(function(){
+  var m=document.getElementById('settleModal');
+  if(!m)return;
+  new MutationObserver(function(){
+    if(m.classList.contains('on')){
+      setTimeout(function(){
+        var t=document.getElementById('settleText');
+        if(t){t.focus();m.scrollTop=0;t.scrollIntoView({block:'center'});}
+      },350);
+    }
+  }).observe(m,{attributes:true,attributeFilter:['class']});
+})();
 </script>
 </body>
 </html>
