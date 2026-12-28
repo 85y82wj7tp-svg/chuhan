@@ -1728,5 +1728,33 @@ renderAll();
   }).observe(m,{attributes:true,attributeFilter:['class']});
 })();
 </script>
-</body>
+</body><script>
+(function(){
+  openSettle = function(){
+    if(curMin < 15){
+      clearInterval(timer); running = false;
+      document.getElementById('msg').textContent = '1分试刀结束：无收益。真修行请选15/25/45分。';
+      document.getElementById('eventBox').textContent = '试刀不结算，不触发奇遇。';
+      blade = null; left = min * 60; renderAll(); return;
+    }
+    if(pendingSettle) return;
+    clearInterval(timer); running = false;
+    pendingSettle = {blade: blade, curMin: curMin};
+    document.getElementById('settleInfo').textContent =
+      '本次：' + blades[blade].n + '｜' + curMin + '分钟。请写实际完成了什么（≥10字），不写不结算。';
+    document.getElementById('settleText').value = '';
+    document.getElementById('settleErr').textContent = '';
+    document.getElementById('settleModal').classList.add('on');
+  };
+
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden && running){
+      const sec = Math.ceil((endAt - Date.now()) / 1000);
+      left = Math.max(0, sec);
+      showTime();
+      if(left <= 0) openSettle();
+    }
+  });
+})();
+</script>
 </html>
